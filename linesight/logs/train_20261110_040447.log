@@ -1,0 +1,103 @@
+Run:
+
+
+[Warning] 'tarty4' font is not printable in this environment.
+
+
+
+[Warning] 'tarty1' font is not printable in this environment.
+
+
+
+Training is starting!
+Game not found. Restarting TMInterface.
+Found Trackmania process id: self.tm_process_id=7872
+Could not focus game window hwnd=591268: (0, 'SetForegroundWindow', 'No error message is available')
+Initialize connection to TMInterface 
+Connected
+RecursiveScriptModule(
+  original_name=IQN_Network
+  (img_head): RecursiveScriptModule(
+    original_name=Sequential
+    (0): RecursiveScriptModule(original_name=Conv2d)
+    (1): RecursiveScriptModule(original_name=LeakyReLU)
+    (2): RecursiveScriptModule(original_name=Conv2d)
+    (3): RecursiveScriptModule(original_name=LeakyReLU)
+    (4): RecursiveScriptModule(original_name=Conv2d)
+    (5): RecursiveScriptModule(original_name=LeakyReLU)
+    (6): RecursiveScriptModule(original_name=Conv2d)
+    (7): RecursiveScriptModule(original_name=LeakyReLU)
+    (8): RecursiveScriptModule(original_name=Flatten)
+  )
+  (float_feature_extractor): RecursiveScriptModule(
+    original_name=Sequential
+    (0): RecursiveScriptModule(original_name=Linear)
+    (1): RecursiveScriptModule(original_name=LeakyReLU)
+    (2): RecursiveScriptModule(original_name=Linear)
+    (3): RecursiveScriptModule(original_name=LeakyReLU)
+  )
+  (A_head): RecursiveScriptModule(
+    original_name=Sequential
+    (0): RecursiveScriptModule(original_name=Linear)
+    (1): RecursiveScriptModule(original_name=LeakyReLU)
+    (2): RecursiveScriptModule(original_name=Linear)
+  )
+  (V_head): RecursiveScriptModule(
+    original_name=Sequential
+    (0): RecursiveScriptModule(original_name=Linear)
+    (1): RecursiveScriptModule(original_name=LeakyReLU)
+    (2): RecursiveScriptModule(original_name=Linear)
+  )
+  (iqn_fc): RecursiveScriptModule(
+    original_name=Sequential
+    (0): RecursiveScriptModule(original_name=Linear)
+    (1): RecursiveScriptModule(original_name=LeakyReLU)
+  )
+)
++----------------------------------+------------+
+|             Modules              | Parameters |
++----------------------------------+------------+
+|        img_head.0.weight         |    256     |
+|         img_head.0.bias          |     16     |
+|        img_head.2.weight         |    8192    |
+|         img_head.2.bias          |     32     |
+|        img_head.4.weight         |   18432    |
+|         img_head.4.bias          |     64     |
+|        img_head.6.weight         |   18432    |
+|         img_head.6.bias          |     32     |
+| float_feature_extractor.0.weight |   47104    |
+|  float_feature_extractor.0.bias  |    256     |
+| float_feature_extractor.2.weight |   65536    |
+|  float_feature_extractor.2.bias  |    256     |
+|         A_head.0.weight          |  1507328   |
+|          A_head.0.bias           |    256     |
+|         A_head.2.weight          |    3072    |
+|          A_head.2.bias           |     12     |
+|         V_head.0.weight          |  1507328   |
+|          V_head.0.bias           |    256     |
+|         V_head.2.weight          |    256     |
+|          V_head.2.bias           |     1      |
+|         iqn_fc.0.weight          |   376832   |
+|          iqn_fc.0.bias           |    5888    |
++----------------------------------+------------+
+Total Trainable Params: 3559837
+ =====================     Learner weights loaded !     ============================
+ =====================      Learner stats loaded !      ============================
+ =========================     Optimizer loaded !     ================================
+Game not found. Restarting TMInterface.
+Found Trackmania process id: self.tm_process_id=14224
+Could not focus game window hwnd=1507868: (0, 'SetForegroundWindow', 'No error message is available')
+Initialize connection to TMInterface 
+Connected
+Rollout lost the game connection (error: unpack requires a buffer of 4 bytes), restarting it
+Initialize connection to TMInterface 
+Connected
+Rollout lost the game connection (error: unpack requires a buffer of 4 bytes), restarting it
+Initialize connection to TMInterface 
+Connected
+Rollout lost the game connection (error: unpack requires a buffer of 4 bytes), restarting it
+Initialize connection to TMInterface 
+Connected
+Rollout lost the game connection (error: unpack requires a buffer of 4 bytes), restarting it
+Initialize connection to TMInterface 
+Connected

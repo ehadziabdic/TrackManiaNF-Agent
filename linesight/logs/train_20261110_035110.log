@@ -1,0 +1,247 @@
+Run:
+
+
+[Warning] 'tarty4' font is not printable in this environment.
+
+
+
+[Warning] 'tarty1' font is not printable in this environment.
+
+
+
+Training is starting!
+Game not found. Restarting TMInterface.
+Found Trackmania process id: self.tm_process_id=764
+Could not focus game window hwnd=1245882: (0, 'SetForegroundWindow', 'No error message is available')
+Initialize connection to TMInterface 
+Connection to TMInterface unsuccessful for 2.0s
+RecursiveScriptModule(
+  original_name=IQN_Network
+  (img_head): RecursiveScriptModule(
+    original_name=Sequential
+    (0): RecursiveScriptModule(original_name=Conv2d)
+    (1): RecursiveScriptModule(original_name=LeakyReLU)
+    (2): RecursiveScriptModule(original_name=Conv2d)
+    (3): RecursiveScriptModule(original_name=LeakyReLU)
+    (4): RecursiveScriptModule(original_name=Conv2d)
+    (5): RecursiveScriptModule(original_name=LeakyReLU)
+    (6): RecursiveScriptModule(original_name=Conv2d)
+    (7): RecursiveScriptModule(original_name=LeakyReLU)
+    (8): RecursiveScriptModule(original_name=Flatten)
+  )
+  (float_feature_extractor): RecursiveScriptModule(
+    original_name=Sequential
+    (0): RecursiveScriptModule(original_name=Linear)
+    (1): RecursiveScriptModule(original_name=LeakyReLU)
+    (2): RecursiveScriptModule(original_name=Linear)
+    (3): RecursiveScriptModule(original_name=LeakyReLU)
+  )
+  (A_head): RecursiveScriptModule(
+    original_name=Sequential
+    (0): RecursiveScriptModule(original_name=Linear)
+    (1): RecursiveScriptModule(original_name=LeakyReLU)
+    (2): RecursiveScriptModule(original_name=Linear)
+  )
+  (V_head): RecursiveScriptModule(
+    original_name=Sequential
+    (0): RecursiveScriptModule(original_name=Linear)
+    (1): RecursiveScriptModule(original_name=LeakyReLU)
+    (2): RecursiveScriptModule(original_name=Linear)
+  )
+  (iqn_fc): RecursiveScriptModule(
+    original_name=Sequential
+    (0): RecursiveScriptModule(original_name=Linear)
+    (1): RecursiveScriptModule(original_name=LeakyReLU)
+  )
+)
++----------------------------------+------------+
+|             Modules              | Parameters |
++----------------------------------+------------+
+|        img_head.0.weight         |    256     |
+|         img_head.0.bias          |     16     |
+|        img_head.2.weight         |    8192    |
+|         img_head.2.bias          |     32     |
+|        img_head.4.weight         |   18432    |
+|         img_head.4.bias          |     64     |
+|        img_head.6.weight         |   18432    |
+|         img_head.6.bias          |     32     |
+| float_feature_extractor.0.weight |   47104    |
+|  float_feature_extractor.0.bias  |    256     |
+| float_feature_extractor.2.weight |   65536    |
+|  float_feature_extractor.2.bias  |    256     |
+|         A_head.0.weight          |  1507328   |
+|          A_head.0.bias           |    256     |
+|         A_head.2.weight          |    3072    |
+|          A_head.2.bias           |     12     |
+|         V_head.0.weight          |  1507328   |
+|          V_head.0.bias           |    256     |
+|         V_head.2.weight          |    256     |
+|          V_head.2.bias           |     1      |
+|         iqn_fc.0.weight          |   376832   |
+|          iqn_fc.0.bias           |    5888    |
++----------------------------------+------------+
+Total Trainable Params: 3559837
+ =====================     Learner weights loaded !     ============================
+ =====================      Learner stats loaded !      ============================
+ =========================     Optimizer loaded !     ================================
+Game not found. Restarting TMInterface.
+Connection to TMInterface unsuccessful for 4.0s
+Connection to TMInterface unsuccessful for 6.1s
+Connection to TMInterface unsuccessful for 8.1s
+Connection to TMInterface unsuccessful for 10.1s
+Connection to TMInterface unsuccessful for 12.2s
+Connection to TMInterface unsuccessful for 14.2s
+Connection to TMInterface unsuccessful for 16.3s
+Connection to TMInterface unsuccessful for 18.3s
+Connection to TMInterface unsuccessful for 20.3s
+Connection to TMInterface unsuccessful for 22.3s
+Connection to TMInterface unsuccessful for 24.4s
+Connection to TMInterface unsuccessful for 26.4s
+Connection to TMInterface unsuccessful for 28.4s
+Connection to TMInterface unsuccessful for 30.4s
+Connection to TMInterface unsuccessful for 32.4s
+Connection to TMInterface unsuccessful for 34.5s
+Connection to TMInterface unsuccessful for 36.5s
+Connection to TMInterface unsuccessful for 38.5s
+Connection to TMInterface unsuccessful for 40.5s
+Connection to TMInterface unsuccessful for 42.5s
+Connection to TMInterface unsuccessful for 44.6s
+Connection to TMInterface unsuccessful for 46.6s
+Connection to TMInterface unsuccessful for 48.7s
+Connection to TMInterface unsuccessful for 50.7s
+Connection to TMInterface unsuccessful for 52.7s
+Connection to TMInterface unsuccessful for 54.7s
+Connection to TMInterface unsuccessful for 56.8s
+Connection to TMInterface unsuccessful for 58.8s
+Connection to TMInterface unsuccessful for 60.8s
+Connection to TMInterface unsuccessful for 62.8s
+Connection to TMInterface unsuccessful for 64.9s
+Connection to TMInterface unsuccessful for 66.9s
+Connection to TMInterface unsuccessful for 68.9s
+Connection to TMInterface unsuccessful for 70.9s
+Connection to TMInterface unsuccessful for 73.0s
+Connection to TMInterface unsuccessful for 75.0s
+Connection to TMInterface unsuccessful for 77.1s
+Connection to TMInterface unsuccessful for 79.1s
+Connection to TMInterface unsuccessful for 81.1s
+Connection to TMInterface unsuccessful for 83.1s
+Connection to TMInterface unsuccessful for 85.1s
+Connection to TMInterface unsuccessful for 87.2s
+Connection to TMInterface unsuccessful for 89.2s
+Connection to TMInterface unsuccessful for 91.2s
+Game did not open its TMInterface port, restarting it
+SUCCESS: The process with PID 764 has been terminated.
+Found Trackmania process id: self.tm_process_id=5464
+Could not focus game window hwnd=591218: (0, 'SetForegroundWindow', 'No error message is available')
+Initialize connection to TMInterface 
+Connection to TMInterface unsuccessful for 2.0s
+Connection to TMInterface unsuccessful for 4.1s
+Connection to TMInterface unsuccessful for 6.1s
+Connection to TMInterface unsuccessful for 8.2s
+Connection to TMInterface unsuccessful for 10.2s
+Connection to TMInterface unsuccessful for 12.3s
+Connection to TMInterface unsuccessful for 14.3s
+Connection to TMInterface unsuccessful for 16.4s
+Connection to TMInterface unsuccessful for 18.4s
+Connection to TMInterface unsuccessful for 20.4s
+Connection to TMInterface unsuccessful for 22.5s
+Connection to TMInterface unsuccessful for 24.5s
+Connection to TMInterface unsuccessful for 26.5s
+Connection to TMInterface unsuccessful for 28.6s
+Connection to TMInterface unsuccessful for 30.6s
+Connection to TMInterface unsuccessful for 32.6s
+Connection to TMInterface unsuccessful for 34.7s
+Connection to TMInterface unsuccessful for 36.7s
+Connection to TMInterface unsuccessful for 38.8s
+Connection to TMInterface unsuccessful for 40.8s
+Connection to TMInterface unsuccessful for 42.8s
+Connection to TMInterface unsuccessful for 44.9s
+Connection to TMInterface unsuccessful for 46.9s
+Connection to TMInterface unsuccessful for 49.0s
+Connection to TMInterface unsuccessful for 51.0s
+Connection to TMInterface unsuccessful for 53.0s
+Connection to TMInterface unsuccessful for 55.1s
+Connection to TMInterface unsuccessful for 57.1s
+Connection to TMInterface unsuccessful for 59.2s
+Connection to TMInterface unsuccessful for 61.2s
+Connection to TMInterface unsuccessful for 63.2s
+Connection to TMInterface unsuccessful for 65.2s
+Connection to TMInterface unsuccessful for 67.3s
+Connection to TMInterface unsuccessful for 69.3s
+Connection to TMInterface unsuccessful for 71.3s
+Connection to TMInterface unsuccessful for 73.4s
+Connection to TMInterface unsuccessful for 75.4s
+Connection to TMInterface unsuccessful for 77.5s
+Connection to TMInterface unsuccessful for 79.5s
+Connection to TMInterface unsuccessful for 81.5s
+Connection to TMInterface unsuccessful for 83.6s
+Connection to TMInterface unsuccessful for 85.6s
+Connection to TMInterface unsuccessful for 87.6s
+Connection to TMInterface unsuccessful for 89.6s
+Connection to TMInterface unsuccessful for 91.7s
+Game did not open its TMInterface port, restarting it
+SUCCESS: The process with PID 5464 has been terminated.
+Found Trackmania process id: self.tm_process_id=6580
+Could not focus game window hwnd=525706: (0, 'SetForegroundWindow', 'No error message is available')
+Connection to TMInterface unsuccessful for 2.0s
+Connection to TMInterface unsuccessful for 4.1s
+Connection to TMInterface unsuccessful for 6.1s
+Connection to TMInterface unsuccessful for 8.1s
+Connection to TMInterface unsuccessful for 10.1s
+Connection to TMInterface unsuccessful for 12.2s
+Connection to TMInterface unsuccessful for 14.2s
+Connection to TMInterface unsuccessful for 16.3s
+Connection to TMInterface unsuccessful for 18.3s
+Connection to TMInterface unsuccessful for 20.3s
+Connection to TMInterface unsuccessful for 22.4s
+Connection to TMInterface unsuccessful for 24.4s
+Connection to TMInterface unsuccessful for 26.4s
+Connection to TMInterface unsuccessful for 28.5s
+Connection to TMInterface unsuccessful for 30.5s
+Connection to TMInterface unsuccessful for 32.6s
+Connection to TMInterface unsuccessful for 34.6s
+Connection to TMInterface unsuccessful for 36.7s
+Connection to TMInterface unsuccessful for 38.7s
+Connection to TMInterface unsuccessful for 40.7s
+Connection to TMInterface unsuccessful for 42.8s
+Connection to TMInterface unsuccessful for 44.8s
+Connection to TMInterface unsuccessful for 46.8s
+Connection to TMInterface unsuccessful for 48.8s
+Connection to TMInterface unsuccessful for 50.9s
+Connection to TMInterface unsuccessful for 52.9s
+Connection to TMInterface unsuccessful for 54.9s
+Connection to TMInterface unsuccessful for 56.9s
+Connection to TMInterface unsuccessful for 59.0s
+Connection to TMInterface unsuccessful for 61.0s
+Connection to TMInterface unsuccessful for 63.0s
+Connection to TMInterface unsuccessful for 65.1s
+Connection to TMInterface unsuccessful for 67.1s
+Connection to TMInterface unsuccessful for 69.1s
+Connection to TMInterface unsuccessful for 71.1s
+Connection to TMInterface unsuccessful for 73.2s
+Connection to TMInterface unsuccessful for 75.2s
+Connection to TMInterface unsuccessful for 77.2s
+Connection to TMInterface unsuccessful for 79.3s
+Connection to TMInterface unsuccessful for 81.3s
+Connection to TMInterface unsuccessful for 83.4s
+Connection to TMInterface unsuccessful for 85.4s
+Connection to TMInterface unsuccessful for 87.4s
+Connection to TMInterface unsuccessful for 89.4s
+Connection to TMInterface unsuccessful for 91.5s
+Game did not open its TMInterface port, restarting it
+SUCCESS: The process with PID 6580 has been terminated.
+Found Trackmania process id: self.tm_process_id=13064
+Could not focus game window hwnd=591264: (0, 'SetForegroundWindow', 'No error message is available')
+Connection to TMInterface unsuccessful for 2.0s
+Connection to TMInterface unsuccessful for 4.1s
+Connection to TMInterface unsuccessful for 6.1s
+Connection to TMInterface unsuccessful for 8.2s
+Connection to TMInterface unsuccessful for 10.2s
+Connection to TMInterface unsuccessful for 12.2s
+Connection to TMInterface unsuccessful for 14.2s
+Connection to TMInterface unsuccessful for 16.3s
+Connection to TMInterface unsuccessful for 18.3s
+Connection to TMInterface unsuccessful for 20.3s
+Connection to TMInterface unsuccessful for 22.4s
+Connection to TMInterface unsuccessful for 24.4s
+Connection to TMInterface unsuccessful for 26.4s

@@ -1,0 +1,633 @@
+Run:
+
+
+[Warning] 'tarty4' font is not printable in this environment.
+
+
+
+[Warning] 'tarty1' font is not printable in this environment.
+
+
+
+Training is starting!
+Worker could not load weights, exception: [Errno 2] No such file or directory: 'C:\\Users\\eminha\\Documents\\Projects\\RL\\Trackmania\\linesight\\save\\a13_probe3\\weights1.torch'
+Game not found. Restarting TMInterface.
+Found Trackmania process id: self.tm_process_id=15020
+Initialize connection to TMInterface 
+Connection to TMInterface unsuccessful for 2.1s
+RecursiveScriptModule(
+  original_name=IQN_Network
+  (img_head): RecursiveScriptModule(
+    original_name=Sequential
+    (0): RecursiveScriptModule(original_name=Conv2d)
+    (1): RecursiveScriptModule(original_name=LeakyReLU)
+    (2): RecursiveScriptModule(original_name=Conv2d)
+    (3): RecursiveScriptModule(original_name=LeakyReLU)
+    (4): RecursiveScriptModule(original_name=Conv2d)
+    (5): RecursiveScriptModule(original_name=LeakyReLU)
+    (6): RecursiveScriptModule(original_name=Conv2d)
+    (7): RecursiveScriptModule(original_name=LeakyReLU)
+    (8): RecursiveScriptModule(original_name=Flatten)
+  )
+  (float_feature_extractor): RecursiveScriptModule(
+    original_name=Sequential
+    (0): RecursiveScriptModule(original_name=Linear)
+    (1): RecursiveScriptModule(original_name=LeakyReLU)
+    (2): RecursiveScriptModule(original_name=Linear)
+    (3): RecursiveScriptModule(original_name=LeakyReLU)
+  )
+  (A_head): RecursiveScriptModule(
+    original_name=Sequential
+    (0): RecursiveScriptModule(original_name=Linear)
+    (1): RecursiveScriptModule(original_name=LeakyReLU)
+    (2): RecursiveScriptModule(original_name=Linear)
+  )
+  (V_head): RecursiveScriptModule(
+    original_name=Sequential
+    (0): RecursiveScriptModule(original_name=Linear)
+    (1): RecursiveScriptModule(original_name=LeakyReLU)
+    (2): RecursiveScriptModule(original_name=Linear)
+  )
+  (iqn_fc): RecursiveScriptModule(
+    original_name=Sequential
+    (0): RecursiveScriptModule(original_name=Linear)
+    (1): RecursiveScriptModule(original_name=LeakyReLU)
+  )
+)
++----------------------------------+------------+
+|             Modules              | Parameters |
++----------------------------------+------------+
+|        img_head.0.weight         |    256     |
+|         img_head.0.bias          |     16     |
+|        img_head.2.weight         |    8192    |
+|         img_head.2.bias          |     32     |
+|        img_head.4.weight         |   18432    |
+|         img_head.4.bias          |     64     |
+|        img_head.6.weight         |   18432    |
+|         img_head.6.bias          |     32     |
+| float_feature_extractor.0.weight |   47104    |
+|  float_feature_extractor.0.bias  |    256     |
+| float_feature_extractor.2.weight |   65536    |
+|  float_feature_extractor.2.bias  |    256     |
+|         A_head.0.weight          |  3014656   |
+|          A_head.0.bias           |    512     |
+|         A_head.2.weight          |    6144    |
+|          A_head.2.bias           |     12     |
+|         V_head.0.weight          |  3014656   |
+|          V_head.0.bias           |    512     |
+|         V_head.2.weight          |    512     |
+|          V_head.2.bias           |     1      |
+|         iqn_fc.0.weight          |   376832   |
+|          iqn_fc.0.bias           |    5888    |
++----------------------------------+------------+
+Total Trainable Params: 6578333
+ Learner could not load weights
+ Learner could not load stats
+ Could not load optimizer
+Worker could not load weights, exception: [Errno 2] No such file or directory: 'C:\\Users\\eminha\\Documents\\Projects\\RL\\Trackmania\\linesight\\save\\a13_probe3\\weights1.torch'
+Connection to TMInterface unsuccessful for 4.1s
+Game not found. Restarting TMInterface.
+Connection to TMInterface unsuccessful for 6.1s
+Connection to TMInterface unsuccessful for 8.2s
+Connection to TMInterface unsuccessful for 10.2s
+Connected
+Requested map load
+Startup barrier: 1/2 collectors connected
+Found Trackmania process id: self.tm_process_id=16408
+Initialize connection to TMInterface 
+Connection to TMInterface unsuccessful for 2.0s
+Connection to TMInterface unsuccessful for 4.1s
+Connection to TMInterface unsuccessful for 6.1s
+Connection to TMInterface unsuccessful for 8.2s
+Connection to TMInterface unsuccessful for 10.2s
+Connection to TMInterface unsuccessful for 12.3s
+Connection to TMInterface unsuccessful for 14.3s
+Connection to TMInterface unsuccessful for 16.4s
+Connection to TMInterface unsuccessful for 18.4s
+Connection to TMInterface unsuccessful for 20.5s
+Connection to TMInterface unsuccessful for 22.5s
+Connection to TMInterface unsuccessful for 24.6s
+Connection to TMInterface unsuccessful for 26.6s
+Connection to TMInterface unsuccessful for 28.7s
+Connection to TMInterface unsuccessful for 30.7s
+Connection to TMInterface unsuccessful for 32.8s
+Connection to TMInterface unsuccessful for 34.8s
+Connection to TMInterface unsuccessful for 36.9s
+Connection to TMInterface unsuccessful for 38.9s
+Connection to TMInterface unsuccessful for 41.0s
+Connection to TMInterface unsuccessful for 43.0s
+Connection to TMInterface unsuccessful for 45.1s
+Connection to TMInterface unsuccessful for 47.1s
+Connection to TMInterface unsuccessful for 49.2s
+Connection to TMInterface unsuccessful for 51.2s
+Connection to TMInterface unsuccessful for 53.3s
+Connection to TMInterface unsuccessful for 55.3s
+Connection to TMInterface unsuccessful for 57.4s
+Connection to TMInterface unsuccessful for 59.4s
+Connection to TMInterface unsuccessful for 61.4s
+Connection to TMInterface unsuccessful for 63.5s
+Connection to TMInterface unsuccessful for 65.6s
+Connection to TMInterface unsuccessful for 67.6s
+Connection to TMInterface unsuccessful for 69.6s
+Connection to TMInterface unsuccessful for 71.7s
+Connection to TMInterface unsuccessful for 73.8s
+Connection to TMInterface unsuccessful for 75.8s
+Connection to TMInterface unsuccessful for 77.9s
+Connection to TMInterface unsuccessful for 79.9s
+Connection to TMInterface unsuccessful for 81.9s
+Connection to TMInterface unsuccessful for 84.0s
+Connection to TMInterface unsuccessful for 86.0s
+Connection to TMInterface unsuccessful for 88.1s
+Connection to TMInterface unsuccessful for 90.1s
+Game did not open its TMInterface port, restarting it
+SUCCESS: The process with PID 16408 has been terminated.
+Found Trackmania process id: self.tm_process_id=15496
+Connection to TMInterface unsuccessful for 2.0s
+Connection to TMInterface unsuccessful for 4.1s
+Connection to TMInterface unsuccessful for 6.1s
+Connection to TMInterface unsuccessful for 8.2s
+Connection to TMInterface unsuccessful for 10.2s
+Connected
+Requested map load
+Startup barrier: 2/2 collectors connected
+Startup barrier released at 2/2 collectors
+Startup barrier released at 2/2 collectors
+Rollout lost the game connection (ConnectionAbortedError: [WinError 10053] An established connection was aborted by the software in your host machine), restarting it
+Initialize connection to TMInterface 
+Connected
+
+Warning: learner waited 128.70 seconds for workers to provide memories
+Race time ratio   0.01605063470712091
+
+ NMG=40      
+Race time ratio   8.401185195633973
+ NMG=170     
+
+Warning: learner waited 1.12 seconds for workers to provide memories
+Race time ratio   8.759676916159918
+ NMG=403     
+
+Warning: learner waited 1.54 seconds for workers to provide memories
+Race time ratio   9.000185917196063
+ NMG=679     
+
+Race time ratio   9.036601279077777
+ NMG=773     
+
+Warning: learner waited 3.90 seconds for workers to provide memories
+Race time ratio   8.340007098505843
+ NMG=1404    
+
+Warning: learner waited 2.39 seconds for workers to provide memories
+Race time ratio   8.12286740886179
+ NMG=1793    
+
+Warning: learner waited 2.97 seconds for workers to provide memories
+Race time ratio   7.9834487073793845
+ NMG=2265    
+
+Warning: learner waited 3.86 seconds for workers to provide memories
+Race time ratio   8.335515888197111
+ NMG=2906    
+
+Race time ratio   8.96029903292081
+ NMG=3015    
+
+Warning: learner waited 3.37 seconds for workers to provide memories
+Race time ratio   8.351242690308748
+ NMG=3573    
+
+Warning: learner waited 1.20 seconds for workers to provide memories
+Race time ratio   8.740173357430233
+ NMG=3785    
+
+Warning: learner waited 1.45 seconds for workers to provide memories
+Race time ratio   8.919785612608491
+ NMG=4042    
+
+Warning: learner waited 2.07 seconds for workers to provide memories
+Race time ratio   8.249695574100922
+ NMG=4381    
+
+Race time ratio   9.107432650263222
+ NMG=4539    
+
+Warning: learner waited 3.31 seconds for workers to provide memories
+Race time ratio   8.39737932396135
+ NMG=5090    
+
+Race time ratio   8.986915978024525
+ NMG=5244    
+
+Warning: learner waited 3.41 seconds for workers to provide memories
+Race time ratio   8.437618312887402
+ NMG=5815    
+
+Race time ratio   8.171570289790106
+ NMG=5954    
+
+Race time ratio   9.022892126464784
+ NMG=6039    
+
+Warning: learner waited 1.10 seconds for workers to provide memories
+Race time ratio   9.129848373857884
+ NMG=6237    
+
+Warning: learner waited 1.17 seconds for workers to provide memories
+Race time ratio   8.903220375774191
+ NMG=6445    
+
+Warning: learner waited 1.31 seconds for workers to provide memories
+Race time ratio   8.310975665080075
+ NMG=6662    
+
+Warning: learner waited 1.97 seconds for workers to provide memories
+Race time ratio   8.680067231063687
+ NMG=7002    
+
+Warning: learner waited 2.91 seconds for workers to provide memories
+Race time ratio   8.531779236924747
+ NMG=7495    
+
+Warning: learner waited 3.19 seconds for workers to provide memories
+Race time ratio   8.376983494444785
+ NMG=8027    
+Game accepted the connection but never answered, restarting it
+SUCCESS: The process with PID 15020 has been terminated.
+Found Trackmania process id: self.tm_process_id=22384
+Connection to TMInterface unsuccessful for 2.0s
+Connection to TMInterface unsuccessful for 4.1s
+Connection to TMInterface unsuccessful for 6.1s
+Connection to TMInterface unsuccessful for 8.2s
+Connection to TMInterface unsuccessful for 10.2s
+Connection to TMInterface unsuccessful for 12.2s
+Connected
+Requested map load
+
+Warning: learner waited 30.22 seconds for workers to provide memories
+Race time ratio   0.10119349463720878
+ NMG=8207    
+
+Warning: learner waited 1.28 seconds for workers to provide memories
+Race time ratio   8.90876008976846
+ NMG=8433    
+
+Race time ratio   8.972081578935063
+ NMG=8605    
+
+Race time ratio   8.854951594366847
+ NMG=8707    
+
+Warning: learner waited 1.30 seconds for workers to provide memories
+Race time ratio   8.80643864993325
+ NMG=8934    
+
+Warning: learner waited 1.19 seconds for workers to provide memories
+Race time ratio   8.726912909942959
+ NMG=9141    
+
+Warning: learner waited 1.33 seconds for workers to provide memories
+Race time ratio   8.744920721096609
+ NMG=9373    
+
+Race time ratio   9.026655714336876
+ NMG=9526    
+
+Race time ratio   9.126472648436945
+ NMG=9634    
+
+Race time ratio   8.80184236260581
+ NMG=9678    
+
+Warning: learner waited 1.17 seconds for workers to provide memories
+Race time ratio   9.06770732430086
+ NMG=9888    
+
+Warning: learner waited 2.78 seconds for workers to provide memories
+Race time ratio   8.333001941353016
+ NMG=10348   
+
+Warning: learner waited 1.29 seconds for workers to provide memories
+Race time ratio   8.665538631771009
+ NMG=10572   
+
+Race time ratio   9.231320269621051
+ NMG=10691   
+
+Warning: learner waited 1.42 seconds for workers to provide memories
+Race time ratio   9.00692228074221
+ NMG=10944   
+
+Warning: learner waited 2.44 seconds for workers to provide memories
+Race time ratio   8.273698217977946
+ NMG=11345   
+
+Warning: learner waited 2.39 seconds for workers to provide memories
+Race time ratio   8.253991663887549
+ NMG=11738   
+
+Warning: learner waited 3.71 seconds for workers to provide memories
+Race time ratio   8.224817374554393
+ NMG=12345   
+
+Race time ratio   8.974043710793685
+ NMG=12451   
+
+Warning: learner waited 3.10 seconds for workers to provide memories
+Race time ratio   8.319161511707176
+ NMG=12962   
+
+Warning: learner waited 1.20 seconds for workers to provide memories
+Race time ratio   8.949996288624913
+ NMG=13179   
+
+Warning: learner waited 4.47 seconds for workers to provide memories
+Race time ratio   8.278859190774947
+ NMG=13913   
+
+Warning: learner waited 1.26 seconds for workers to provide memories
+Race time ratio   8.756718729266527
+ NMG=14136   
+
+Race time ratio   9.161632524818536
+ NMG=14257   
+
+Warning: learner waited 3.10 seconds for workers to provide memories
+Race time ratio   8.46898143706346
+ NMG=14777   
+
+Warning: learner waited 4.26 seconds for workers to provide memories
+Race time ratio   8.302421554559386
+ NMG=15480   
+
+Warning: learner waited 1.14 seconds for workers to provide memories
+Race time ratio   8.623883465813549
+ NMG=15679   
+
+Warning: learner waited 1.14 seconds for workers to provide memories
+Race time ratio   8.998561108148603
+ NMG=15883   
+
+Race time ratio   9.25213736159988
+ NMG=16039   
+
+Warning: learner waited 1.58 seconds for workers to provide memories
+Race time ratio   8.965815657635721
+ NMG=16321   
+
+Warning: learner waited 1.31 seconds for workers to provide memories
+Race time ratio   8.664878164557487
+ NMG=16547   
+
+Warning: learner waited 1.60 seconds for workers to provide memories
+Race time ratio   8.413690331528716
+ NMG=16815   
+
+Race time ratio   8.956480461419744
+ NMG=16964   
+
+Race time ratio   9.055945895016848
+ NMG=17088   
+
+Warning: learner waited 2.84 seconds for workers to provide memories
+Race time ratio   8.376272206113738
+ NMG=17560   
+
+Warning: learner waited 3.55 seconds for workers to provide memories
+Race time ratio   8.230006983787344
+ NMG=18142   
+
+Warning: learner waited 2.86 seconds for workers to provide memories
+Race time ratio   8.36090946685041
+ NMG=18619   
+
+Warning: learner waited 1.54 seconds for workers to provide memories
+Race time ratio   8.856749516245353
+ NMG=18893   
+
+Warning: learner waited 1.04 seconds for workers to provide memories
+Race time ratio   8.973598813137093
+ NMG=19080   
+
+Warning: learner waited 1.26 seconds for workers to provide memories
+Race time ratio   9.001794569214404
+ NMG=19306   
+
+Warning: learner waited 3.78 seconds for workers to provide memories
+Race time ratio   8.443302464844027
+ NMG=19939   
+
+Warning: learner waited 1.01 seconds for workers to provide memories
+Race time ratio   8.931299957964159
+ NMG=20123   
+
+Warning: learner waited 1.06 seconds for workers to provide memories
+Race time ratio   8.876421612946109
+ NMG=20311   
+
+Race time ratio   9.083771198636118
+ NMG=20420   
+
+Race time ratio   8.98863328183472
+ NMG=20571   
+
+Warning: learner waited 1.09 seconds for workers to provide memories
+Race time ratio   9.011593691170381
+ NMG=20766   
+
+Race time ratio   8.956241923180519
+ NMG=20917   
+
+Race time ratio   9.079355677382061
+ NMG=21071   
+
+
+B    loss=2.34e+01 grad_norm=nan      6414.3  
+B    loss=3.47e+01 grad_norm=nan      470.2   
+B    loss=3.75e+01 grad_norm=inf      622.4   
+B    loss=4.49e+01 grad_norm=inf      468.3   
+B    loss=3.49e+01 grad_norm=inf      469.4   
+Race time ratio   5.018800053222667
+ NMG=21151   
+B    loss=4.48e+01 grad_norm=inf      557.1   
+B    loss=2.91e+01 grad_norm=1.92e+02 575.8   
+B    loss=8.45e+01 grad_norm=1.83e+02 547.8   
+B    loss=2.98e+01 grad_norm=inf      550.5   
+B    loss=8.44e+01 grad_norm=2.86e+02 554.6   
+Race time ratio   3.8355181510187673
+ NMG=21210   
+B    loss=2.82e+01 grad_norm=inf      544.0   
+
+B    loss=4.95e+01 grad_norm=3.25e+02 563.9   
+B    loss=7.61e+01 grad_norm=3.07e+02 565.8   
+B    loss=3.91e+01 grad_norm=2.63e+02 554.0   
+Race time ratio   2.847691841154884
+ NMG=21405   
+B    loss=5.01e+01 grad_norm=2.21e+02 563.8   
+B    loss=6.64e+01 grad_norm=1.26e+02 562.8   
+B    loss=9.75e+01 grad_norm=2.03e+02 561.8   
+B    loss=5.61e+01 grad_norm=3.55e+02 567.8   
+B    loss=9.75e+01 grad_norm=4.07e+02 563.1   
+B    loss=7.28e+01 grad_norm=3.26e+02 564.0   
+B    loss=4.23e+01 grad_norm=1.19e+02 568.6   
+B    loss=9.26e+01 grad_norm=1.30e+02 566.5   
+
+B    loss=4.56e+01 grad_norm=2.60e+02 559.0   
+B    loss=5.08e+01 grad_norm=2.19e+02 562.3   
+B    loss=7.44e+01 grad_norm=1.94e+02 562.4   
+Raw mean in buffer  : [ 0.0000e+00  5.0000e-01  5.0000e-01  3.0000e-01  4.0000e-01  5.0000e-01
+  5.0000e-01  3.0000e-01  4.0000e-01  5.0000e-01  5.0000e-01  3.0000e-01
+  4.0000e-01  5.0000e-01  5.0000e-01  3.0000e-01  4.0000e-01  5.0000e-01
+  5.0000e-01  3.0000e-01  4.0000e-01  1.0000e-01  1.0000e-01  0.0000e+00
+  0.0000e+00  1.0000e+00  9.0000e-01  1.0000e+00  1.0000e+00  0.0000e+00
+  0.0000e+00  0.0000e+00  0.0000e+00  2.3000e+00  8.0000e-01  5.0386e+03
+  1.0800e+01  7.0000e-01  0.0000e+00  0.0000e+00  0.0000e+00  6.0000e-01
+  0.0000e+00  0.0000e+00  0.0000e+00  7.0000e-01  0.0000e+00  0.0000e+00
+  0.0000e+00  9.0000e-01  0.0000e+00  0.0000e+00  0.0000e+00 -0.0000e+00
+  0.0000e+00  0.0000e+00  1.0000e-01 -2.0000e-01  3.7000e+00 -0.0000e+00
+  1.0000e+00  0.0000e+00  6.0000e+00  0.0000e+00 -2.7000e+00  8.9000e+00
+  0.0000e+00  5.0000e+00  1.3100e+01  3.0000e-01  1.1400e+01  1.7700e+01
+  9.0000e-01  1.6400e+01  2.2300e+01  1.7000e+00  2.0300e+01  2.6600e+01
+  2.7000e+00  2.3200e+01  3.0400e+01  4.0000e+00  2.6000e+01  3.4000e+01
+  5.5000e+00  2.9000e+01  3.7300e+01  7.2000e+00  3.2800e+01  4.0700e+01
+  8.9000e+00  3.7600e+01  4.4400e+01  1.0700e+01  4.3400e+01  4.8500e+01
+  1.2500e+01  4.9900e+01  5.3100e+01  1.4300e+01  5.6500e+01  5.8200e+01
+  1.6200e+01  6.2200e+01  6.3500e+01  1.8300e+01  6.6800e+01  6.9000e+01
+  2.0400e+01  7.0400e+01  7.4300e+01  2.2500e+01  7.3400e+01  7.9700e+01
+  2.4600e+01  7.6200e+01  8.5100e+01  2.6700e+01  7.9100e+01  9.0600e+01
+  2.8700e+01  8.2100e+01  9.6100e+01  3.0700e+01  8.5300e+01  1.0160e+02
+  3.2600e+01  8.8400e+01  1.0710e+02  3.4300e+01  9.1600e+01  1.1260e+02
+  3.5800e+01  9.4700e+01  1.1810e+02  3.7100e+01  9.7800e+01  1.2370e+02
+  3.8100e+01  1.0080e+02  1.2920e+02  3.8700e+01  1.0380e+02  1.3480e+02
+  3.8900e+01  1.0690e+02  1.4040e+02  3.8700e+01  1.1000e+02  1.4620e+02
+  3.8100e+01  1.1310e+02  1.5190e+02  3.7200e+01  1.1620e+02  1.5770e+02
+  3.5900e+01  1.1920e+02  1.6340e+02  3.4300e+01  1.2210e+02  1.6910e+02
+  3.2400e+01  1.2500e+02  1.7470e+02  3.0300e+01  1.2780e+02  1.8020e+02
+  2.7900e+01  1.3050e+02  1.8560e+02  2.5300e+01  1.3330e+02  1.9110e+02
+  2.2600e+01  1.3620e+02  1.9650e+02  1.9900e+01  1.3910e+02  2.0190e+02
+  1.7200e+01  1.4210e+02  7.0000e+02  0.0000e+00]
+Raw std in buffer   : [0.0000e+00 5.0000e-01 5.0000e-01 5.0000e-01 5.0000e-01 5.0000e-01
+ 5.0000e-01 5.0000e-01 5.0000e-01 5.0000e-01 5.0000e-01 5.0000e-01
+ 5.0000e-01 5.0000e-01 5.0000e-01 5.0000e-01 5.0000e-01 5.0000e-01
+ 5.0000e-01 5.0000e-01 5.0000e-01 3.0000e-01 3.0000e-01 2.0000e-01
+ 2.0000e-01 2.0000e-01 3.0000e-01 2.0000e-01 2.0000e-01 0.0000e+00
+ 0.0000e+00 0.0000e+00 0.0000e+00 1.7000e+00 4.0000e-01 4.8553e+03
+ 2.5200e+01 5.0000e-01 0.0000e+00 0.0000e+00 0.0000e+00 5.0000e-01
+ 0.0000e+00 0.0000e+00 0.0000e+00 4.0000e-01 0.0000e+00 0.0000e+00
+ 0.0000e+00 3.0000e-01 0.0000e+00 0.0000e+00 0.0000e+00 1.0000e-01
+ 3.0000e-01 2.0000e-01 5.0000e-01 4.0000e-01 3.1000e+00 0.0000e+00
+ 0.0000e+00 1.0000e-01 6.2000e+00 2.0000e-01 5.2000e+00 7.5000e+00
+ 3.0000e-01 8.0000e+00 1.0700e+01 6.0000e-01 1.1900e+01 1.5000e+01
+ 1.1000e+00 1.6500e+01 2.0100e+01 1.6000e+00 2.1000e+01 2.6100e+01
+ 2.1000e+00 2.5400e+01 3.2600e+01 2.5000e+00 2.9600e+01 3.9200e+01
+ 2.9000e+00 3.4000e+01 4.5200e+01 3.1000e+00 3.8200e+01 5.0400e+01
+ 3.3000e+00 4.2300e+01 5.4900e+01 3.4000e+00 4.6100e+01 5.9000e+01
+ 3.6000e+00 4.9600e+01 6.3000e+01 4.0000e+00 5.3200e+01 6.7200e+01
+ 4.4000e+00 5.7200e+01 7.1700e+01 4.8000e+00 6.1900e+01 7.6300e+01
+ 5.2000e+00 6.7100e+01 8.1100e+01 5.7000e+00 7.2500e+01 8.5900e+01
+ 6.1000e+00 7.8000e+01 9.0700e+01 6.6000e+00 8.3400e+01 9.5600e+01
+ 7.2000e+00 8.8900e+01 1.0030e+02 7.9000e+00 9.4300e+01 1.0510e+02
+ 8.8000e+00 9.9800e+01 1.1000e+02 9.7000e+00 1.0520e+02 1.1490e+02
+ 1.0800e+01 1.1070e+02 1.1980e+02 1.1900e+01 1.1620e+02 1.2480e+02
+ 1.3000e+01 1.2180e+02 1.2970e+02 1.4200e+01 1.2750e+02 1.3470e+02
+ 1.5400e+01 1.3310e+02 1.3960e+02 1.6700e+01 1.3860e+02 1.4450e+02
+ 1.8000e+01 1.4410e+02 1.4930e+02 1.9200e+01 1.4960e+02 1.5420e+02
+ 2.0400e+01 1.5510e+02 1.5900e+02 2.1500e+01 1.6050e+02 1.6390e+02
+ 2.2500e+01 1.6600e+02 1.6890e+02 2.3300e+01 1.7150e+02 1.7380e+02
+ 2.4000e+01 1.7700e+02 1.7870e+02 2.4600e+01 1.8250e+02 1.8360e+02
+ 2.5200e+01 1.8800e+02 1.8860e+02 2.5700e+01 1.9340e+02 1.9350e+02
+ 2.6200e+01 1.9880e+02 0.0000e+00 0.0000e+00]
+
+Corr mean in buffer : [-1.  -0.6  0.7  0.1  0.1 -0.6  0.7  0.1  0.1 -0.6  0.7  0.1  0.1 -0.6
+  0.7  0.1  0.1 -0.6  0.7  0.1  0.1 -0.   0.  -0.1 -0.1  0.2  0.   0.1
+  0.1 -0.1 -0.   0.1  0.1  2.  -0.9 -0.7  1.1  0.4 -1.  -1.  -1.   0.2
+ -1.  -1.  -1.   0.4 -1.  -1.  -1.   0.8 -1.  -1.  -1.  -0.   0.   0.
+  0.  -0.  -2.6 -0.  -0.   0.   0.8  0.3 -0.9  1.1  0.3 -1.4  1.6  0.3
+ -1.9  1.9  0.3 -2.4  1.9  0.3 -2.7  1.9  0.3 -3.   1.7  0.3 -3.   1.6
+  0.3 -2.9  1.4  0.3 -2.7  1.3  0.3 -2.4  1.2  0.3 -2.1  1.2  0.3 -1.8
+  1.1  0.3 -1.6  1.1  0.3 -1.4  1.1  0.3 -1.3  1.1  0.3 -1.2  1.1  0.3
+ -1.2  1.1  0.3 -1.1  1.1  0.3 -1.   1.1  0.3 -1.   1.1  0.3 -0.9  1.
+  0.3 -0.9  1.   0.3 -0.9  1.   0.3 -0.8  1.   0.3 -0.8  1.   0.3 -0.8
+  1.   0.3 -0.7  1.   0.2 -0.7  1.   0.2 -0.7  1.   0.2 -0.6  1.   0.2
+ -0.6  1.   0.2 -0.6  1.   0.2 -0.5  1.   0.1 -0.5  1.   0.1 -0.5  1.
+  0.1 -0.5  1.   0.1 -0.4  1.   0.1 -0.4  1.   0.  -0.4  1.   0.  -0.4
+  0.   0. ]
+Corr std in buffer  : [0.  1.  1.  0.9 1.  1.  1.  0.9 1.  1.  1.  0.9 1.  1.  1.  0.9 1.  1.
+ 1.  0.9 1.  0.6 0.7 0.4 0.4 0.3 0.5 0.3 0.4 0.4 0.4 0.4 0.5 1.7 0.2 1.6
+ 2.5 0.9 0.  0.  0.  1.  0.  0.  0.  0.9 0.  0.  0.  0.6 0.  0.  0.  0.3
+ 0.3 0.3 0.1 0.1 0.2 0.1 0.  0.1 0.8 0.  1.8 1.  0.  2.4 1.3 0.1 2.9 1.6
+ 0.1 3.2 1.7 0.1 3.3 1.8 0.1 3.2 1.8 0.1 3.1 1.8 0.1 2.9 1.7 0.1 2.7 1.6
+ 0.1 2.5 1.5 0.1 2.3 1.4 0.1 2.1 1.4 0.1 2.  1.3 0.1 1.8 1.2 0.1 1.8 1.2
+ 0.1 1.7 1.2 0.1 1.7 1.2 0.1 1.6 1.1 0.1 1.6 1.1 0.1 1.6 1.1 0.1 1.5 1.1
+ 0.1 1.5 1.1 0.1 1.5 1.1 0.1 1.5 1.  0.1 1.5 1.  0.1 1.5 1.  0.1 1.4 1.
+ 0.1 1.4 1.  0.1 1.4 1.  0.1 1.4 1.  0.1 1.4 1.  0.1 1.4 1.  0.1 1.4 1.
+ 0.1 1.4 1.  0.1 1.4 1.  0.1 1.4 1.  0.1 1.3 1.  0.1 1.3 1.  0.1 1.3 1.
+ 0.1 1.3 0.  0. ]
+
+Race time ratio   2.9662233536438323
+ NMG=21779   
+B    loss=3.02e+01 grad_norm=1.28e+02 572.0   
+
+B    loss=4.39e+01 grad_norm=1.96e+02 562.4   
+B    loss=5.86e+01 grad_norm=3.08e+02 565.6   
+
+B    loss=5.40e+01 grad_norm=1.51e+02 495.7   
+B    loss=1.28e+02 grad_norm=1.50e+02 471.8   
+B    loss=5.67e+01 grad_norm=2.04e+02 471.1   
+B    loss=7.45e+01 grad_norm=2.80e+02 471.6   
+B    loss=2.98e+01 grad_norm=2.81e+02 471.6   
+B    loss=8.53e+01 grad_norm=1.31e+02 471.6   
+B    loss=6.71e+01 grad_norm=1.97e+02 471.7   
+B    loss=9.81e+01 grad_norm=3.41e+02 471.8   
+B    loss=3.92e+01 grad_norm=1.74e+02 472.9   
+B    loss=2.81e+01 grad_norm=8.90e+01 471.6   
+B    loss=1.50e+02 grad_norm=1.08e+02 471.6   
+B    loss=5.92e+01 grad_norm=1.63e+02 471.6   
+B    loss=3.81e+01 grad_norm=2.41e+02 470.9   
+B    loss=2.63e+01 grad_norm=1.43e+02 471.6   
+B    loss=7.69e+01 grad_norm=1.53e+02 470.9   
+B    loss=5.35e+01 grad_norm=2.37e+02 471.7   
+B    loss=6.36e+01 grad_norm=1.63e+02 471.7   
+B    loss=7.70e+01 grad_norm=1.72e+02 471.8   
+B    loss=8.11e+01 grad_norm=2.14e+02 471.5   
+B    loss=3.82e+01 grad_norm=2.99e+02 471.4   
+Race time ratio   3.6602339789429874
+ NMG=21996   
+B    loss=5.14e+01 grad_norm=inf      556.0   
+B    loss=8.10e+01 grad_norm=3.25e+02 559.1   
+B    loss=6.06e+01 grad_norm=2.30e+02 563.0   
+BT   loss=2.83e+01
+B    loss=4.62e+01 grad_norm=7.87e+01 596.9   
+B    loss=5.33e+01 grad_norm=2.95e+02 561.7   
+B    loss=4.76e+01 grad_norm=3.15e+02 562.1   
+BT   loss=4.32e+01
+B    loss=7.61e+01 grad_norm=3.86e+02 598.0   
+B    loss=1.04e+02 grad_norm=2.12e+02 564.3   
+B    loss=7.52e+01 grad_norm=2.03e+02 565.3   
+B    loss=2.92e+01 grad_norm=4.79e+02 572.6   
+Race time ratio   2.973902194880298
+ NMG=22036   
+B    loss=8.05e+01 grad_norm=3.89e+02 566.5   
+B    loss=5.00e+01 grad_norm=3.85e+02 559.0   
+B    loss=3.02e+01 grad_norm=1.18e+02 577.7   
+
+Race time ratio   2.996740960446124
+ NMG=22518   
+B    loss=9.63e+01 grad_norm=3.46e+02 562.6   
+B    loss=1.27e+02 grad_norm=5.77e+02 563.8   
+B    loss=5.80e+01 grad_norm=4.63e+02 554.2   
+B    loss=8.26e+01 grad_norm=1.69e+02 585.9   
+B    loss=3.77e+01 grad_norm=2.66e+02 556.7   
+
+B    loss=4.09e+01 grad_norm=1.95e+02 562.4   
+B    loss=1.05e+02 grad_norm=2.04e+02 555.8   
+B    loss=5.10e+01 grad_norm=1.57e+02 597.4   
+B    loss=2.98e+01 grad_norm=1.90e+02 555.7   
+B    loss=3.15e+01 grad_norm=1.92e+02 554.4   
+B    loss=3.77e+01 grad_norm=9.76e+01 558.8   
+B    loss=4.90e+01 grad_norm=2.69e+02 567.0   
+B    loss=1.24e+02 grad_norm=1.87e+02 601.2   
+BT   loss=4.86e+01
+BT   loss=5.70e+01
+B    loss=4.21e+01 grad_norm=1.49e+02 602.7   
+B    loss=7.78e+01 grad_norm=3.57e+02 600.7   

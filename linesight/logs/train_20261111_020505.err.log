@@ -1,0 +1,22 @@
+ERROR: The process "TmForever.exe" not found.
+Process Process-1:
+Traceback (most recent call last):
+  File "C:\Users\eminha\miniconda3\envs\linesight\Lib\multiprocessing\process.py", line 314, in _bootstrap
+    self.run()
+  File "C:\Users\eminha\miniconda3\envs\linesight\Lib\multiprocessing\process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "C:\Users\eminha\Documents\Projects\RL\Trackmania\linesight\trackmania_rl\multiprocess\collector_process.py", line 125, in collector_process_fn
+    rollout_results, end_race_stats = tmi.rollout(
+                                      ^^^^^^^^^^^^
+  File "C:\Users\eminha\Documents\Projects\RL\Trackmania\linesight\trackmania_rl\tmi_interaction\game_instance_manager.py", line 588, in rollout
+    assert self.msgtype_response_to_wakeup_TMI is not None or self.last_rollout_crashed
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+Traceback (most recent call last):
+  File "C:\Users\eminha\Documents\Projects\RL\Trackmania\linesight\scripts\train.py", line 143, in <module>
+    learner_process_fn(
+  File "C:\Users\eminha\Documents\Projects\RL\Trackmania\linesight\trackmania_rl\multiprocess\learner_process.py", line 340, in learner_process_fn
+    "instrumentation__answer_normal_step": end_race_stats["instrumentation__answer_normal_step"],
+                                           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'instrumentation__answer_normal_step'
+[W CudaIPCTypes.cpp:15] Producer process has been terminated before all shared CUDA tensors released. See Note [Sharing CUDA tensors]

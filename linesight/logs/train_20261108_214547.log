@@ -1,0 +1,176 @@
+Run:
+
+
+[Warning] 'tarty4' font is not printable in this environment.
+
+
+
+[Warning] 'tarty1' font is not printable in this environment.
+
+
+
+Training is starting!
+Worker could not load weights, exception: [Errno 2] No such file or directory: 'C:\\Users\\eminha\\Documents\\Projects\\RL\\Trackmania\\linesight\\save\\a13_iqn_v2\\weights1.torch'
+Game not found. Restarting TMInterface.
+Found Trackmania process id: self.tm_process_id=19448
+Could not focus game window hwnd=1116124: (0, 'SetForegroundWindow', 'No error message is available')
+Initialize connection to TMInterface 
+Connection to TMInterface unsuccessful for 2.0s
+RecursiveScriptModule(
+  original_name=IQN_Network
+  (img_head): RecursiveScriptModule(
+    original_name=Sequential
+    (0): RecursiveScriptModule(original_name=Conv2d)
+    (1): RecursiveScriptModule(original_name=LeakyReLU)
+    (2): RecursiveScriptModule(original_name=Conv2d)
+    (3): RecursiveScriptModule(original_name=LeakyReLU)
+    (4): RecursiveScriptModule(original_name=Conv2d)
+    (5): RecursiveScriptModule(original_name=LeakyReLU)
+    (6): RecursiveScriptModule(original_name=Conv2d)
+    (7): RecursiveScriptModule(original_name=LeakyReLU)
+    (8): RecursiveScriptModule(original_name=Flatten)
+  )
+  (float_feature_extractor): RecursiveScriptModule(
+    original_name=Sequential
+    (0): RecursiveScriptModule(original_name=Linear)
+    (1): RecursiveScriptModule(original_name=LeakyReLU)
+    (2): RecursiveScriptModule(original_name=Linear)
+    (3): RecursiveScriptModule(original_name=LeakyReLU)
+  )
+  (A_head): RecursiveScriptModule(
+    original_name=Sequential
+    (0): RecursiveScriptModule(original_name=Linear)
+    (1): RecursiveScriptModule(original_name=LeakyReLU)
+    (2): RecursiveScriptModule(original_name=Linear)
+  )
+  (V_head): RecursiveScriptModule(
+    original_name=Sequential
+    (0): RecursiveScriptModule(original_name=Linear)
+    (1): RecursiveScriptModule(original_name=LeakyReLU)
+    (2): RecursiveScriptModule(original_name=Linear)
+  )
+  (iqn_fc): RecursiveScriptModule(
+    original_name=Sequential
+    (0): RecursiveScriptModule(original_name=Linear)
+    (1): RecursiveScriptModule(original_name=LeakyReLU)
+  )
+)
++----------------------------------+------------+
+|             Modules              | Parameters |
++----------------------------------+------------+
+|        img_head.0.weight         |    256     |
+|         img_head.0.bias          |     16     |
+|        img_head.2.weight         |    8192    |
+|         img_head.2.bias          |     32     |
+|        img_head.4.weight         |   18432    |
+|         img_head.4.bias          |     64     |
+|        img_head.6.weight         |   18432    |
+|         img_head.6.bias          |     32     |
+| float_feature_extractor.0.weight |   47104    |
+|  float_feature_extractor.0.bias  |    256     |
+| float_feature_extractor.2.weight |   65536    |
+|  float_feature_extractor.2.bias  |    256     |
+|         A_head.0.weight          |  1507328   |
+|          A_head.0.bias           |    256     |
+|         A_head.2.weight          |    3072    |
+|          A_head.2.bias           |     12     |
+|         V_head.0.weight          |  1507328   |
+|          V_head.0.bias           |    256     |
+|         V_head.2.weight          |    256     |
+|          V_head.2.bias           |     1      |
+|         iqn_fc.0.weight          |   376832   |
+|          iqn_fc.0.bias           |    5888    |
++----------------------------------+------------+
+Total Trainable Params: 3559837
+ Learner could not load weights
+ Learner could not load stats
+ Could not load optimizer
+Worker could not load weights, exception: [Errno 2] No such file or directory: 'C:\\Users\\eminha\\Documents\\Projects\\RL\\Trackmania\\linesight\\save\\a13_iqn_v2\\weights1.torch'
+Connection to TMInterface unsuccessful for 4.1s
+Game not found. Restarting TMInterface.
+Connection to TMInterface unsuccessful for 6.1s
+Connection to TMInterface unsuccessful for 8.1s
+Connection to TMInterface unsuccessful for 10.2s
+Connection to TMInterface unsuccessful for 12.2s
+Connection to TMInterface unsuccessful for 14.2s
+Connection to TMInterface unsuccessful for 16.3s
+Connection to TMInterface unsuccessful for 18.3s
+Connection to TMInterface unsuccessful for 20.3s
+Connection to TMInterface unsuccessful for 22.4s
+Connection to TMInterface unsuccessful for 24.4s
+Connection to TMInterface unsuccessful for 26.5s
+Connection to TMInterface unsuccessful for 28.5s
+Connection to TMInterface unsuccessful for 30.5s
+Connection to TMInterface unsuccessful for 32.6s
+Connection to TMInterface unsuccessful for 34.6s
+Connection to TMInterface unsuccessful for 36.6s
+Connection to TMInterface unsuccessful for 38.7s
+Connection to TMInterface unsuccessful for 40.7s
+Connection to TMInterface unsuccessful for 42.7s
+Connection to TMInterface unsuccessful for 44.8s
+Connection to TMInterface unsuccessful for 46.8s
+Connection to TMInterface unsuccessful for 48.9s
+Connection to TMInterface unsuccessful for 50.9s
+Connection to TMInterface unsuccessful for 52.9s
+Connection to TMInterface unsuccessful for 54.9s
+Connection to TMInterface unsuccessful for 57.0s
+Connection to TMInterface unsuccessful for 59.0s
+Connection to TMInterface unsuccessful for 61.0s
+Connection to TMInterface unsuccessful for 63.1s
+Connection to TMInterface unsuccessful for 65.1s
+Connection to TMInterface unsuccessful for 67.1s
+Connection to TMInterface unsuccessful for 69.2s
+Connection to TMInterface unsuccessful for 71.2s
+Connection to TMInterface unsuccessful for 73.2s
+Connection to TMInterface unsuccessful for 75.3s
+Connection to TMInterface unsuccessful for 77.3s
+Connection to TMInterface unsuccessful for 79.3s
+Connection to TMInterface unsuccessful for 81.4s
+Connection to TMInterface unsuccessful for 83.4s
+Connection to TMInterface unsuccessful for 85.4s
+Connection to TMInterface unsuccessful for 87.5s
+Connection to TMInterface unsuccessful for 89.5s
+Connection to TMInterface unsuccessful for 91.5s
+Game did not open its TMInterface port, restarting it
+SUCCESS: The process with PID 19448 has been terminated.
+Found Trackmania process id: self.tm_process_id=4300
+Initialize connection to TMInterface 
+Connection to TMInterface unsuccessful for 2.0s
+Connection to TMInterface unsuccessful for 4.1s
+Connection to TMInterface unsuccessful for 6.1s
+Connection to TMInterface unsuccessful for 8.2s
+Connection to TMInterface unsuccessful for 10.2s
+Connected
+Requested map load
+Startup barrier: 1/2 collectors connected
+Found Trackmania process id: self.tm_process_id=10648
+Connection to TMInterface unsuccessful for 2.0s
+Connection to TMInterface unsuccessful for 4.1s
+Connection to TMInterface unsuccessful for 6.1s
+Connection to TMInterface unsuccessful for 8.2s
+Connection to TMInterface unsuccessful for 10.2s
+Connected
+Requested map load
+Startup barrier: 2/2 collectors connected
+Startup barrier released at 2/2 collectors
+Startup barrier released at 2/2 collectors
+Rollout lost the game connection (ConnectionAbortedError: [WinError 10053] An established connection was aborted by the software in your host machine), restarting it
+Initialize connection to TMInterface 
+Connected
+
+Warning: learner waited 116.60 seconds for workers to provide memories
+Race time ratio   3.1654300272623304
+
+ NMG=184     
+Race time ratio   6.824000375479776
+ NMG=224     
+
+Race time ratio   7.378322454309242
+ NMG=395     
+
+Race time ratio   7.314605089810416
+ NMG=435     
+
+Warning: learner waited 2.04 seconds for workers to provide memories
+Race time ratio   6.87454841115958
+ NMG=713     

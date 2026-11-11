@@ -1,0 +1,1647 @@
+Run:
+
+
+[Warning] 'tarty4' font is not printable in this environment.
+
+
+
+[Warning] 'tarty1' font is not printable in this environment.
+
+
+
+Training is starting!
+Game not found. Restarting TMInterface.
+Found Trackmania process id: self.tm_process_id=18768
+Initialize connection to TMInterface 
+Connection to TMInterface unsuccessful for 2.0s
+RecursiveScriptModule(
+  original_name=IQN_Network
+  (img_head): RecursiveScriptModule(
+    original_name=Sequential
+    (0): RecursiveScriptModule(original_name=Conv2d)
+    (1): RecursiveScriptModule(original_name=LeakyReLU)
+    (2): RecursiveScriptModule(original_name=Conv2d)
+    (3): RecursiveScriptModule(original_name=LeakyReLU)
+    (4): RecursiveScriptModule(original_name=Conv2d)
+    (5): RecursiveScriptModule(original_name=LeakyReLU)
+    (6): RecursiveScriptModule(original_name=Conv2d)
+    (7): RecursiveScriptModule(original_name=LeakyReLU)
+    (8): RecursiveScriptModule(original_name=Flatten)
+  )
+  (float_feature_extractor): RecursiveScriptModule(
+    original_name=Sequential
+    (0): RecursiveScriptModule(original_name=Linear)
+    (1): RecursiveScriptModule(original_name=LeakyReLU)
+    (2): RecursiveScriptModule(original_name=Linear)
+    (3): RecursiveScriptModule(original_name=LeakyReLU)
+  )
+  (A_head): RecursiveScriptModule(
+    original_name=Sequential
+    (0): RecursiveScriptModule(original_name=Linear)
+    (1): RecursiveScriptModule(original_name=LeakyReLU)
+    (2): RecursiveScriptModule(original_name=Linear)
+  )
+  (V_head): RecursiveScriptModule(
+    original_name=Sequential
+    (0): RecursiveScriptModule(original_name=Linear)
+    (1): RecursiveScriptModule(original_name=LeakyReLU)
+    (2): RecursiveScriptModule(original_name=Linear)
+  )
+  (iqn_fc): RecursiveScriptModule(
+    original_name=Sequential
+    (0): RecursiveScriptModule(original_name=Linear)
+    (1): RecursiveScriptModule(original_name=LeakyReLU)
+  )
+)
++----------------------------------+------------+
+|             Modules              | Parameters |
++----------------------------------+------------+
+|        img_head.0.weight         |    256     |
+|         img_head.0.bias          |     16     |
+|        img_head.2.weight         |    8192    |
+|         img_head.2.bias          |     32     |
+|        img_head.4.weight         |   18432    |
+|         img_head.4.bias          |     64     |
+|        img_head.6.weight         |   18432    |
+|         img_head.6.bias          |     32     |
+| float_feature_extractor.0.weight |   47104    |
+|  float_feature_extractor.0.bias  |    256     |
+| float_feature_extractor.2.weight |   65536    |
+|  float_feature_extractor.2.bias  |    256     |
+|         A_head.0.weight          |  1507328   |
+|          A_head.0.bias           |    256     |
+|         A_head.2.weight          |    3072    |
+|          A_head.2.bias           |     12     |
+|         V_head.0.weight          |  1507328   |
+|          V_head.0.bias           |    256     |
+|         V_head.2.weight          |    256     |
+|          V_head.2.bias           |     1      |
+|         iqn_fc.0.weight          |   376832   |
+|          iqn_fc.0.bias           |    5888    |
++----------------------------------+------------+
+Total Trainable Params: 3559837
+ =====================     Learner weights loaded !     ============================
+ =====================      Learner stats loaded !      ============================
+ Could not load optimizer
+Connection to TMInterface unsuccessful for 4.0s
+Game not found. Restarting TMInterface.
+Connection to TMInterface unsuccessful for 6.1s
+Connection to TMInterface unsuccessful for 8.1s
+Connection to TMInterface unsuccessful for 10.2s
+Connected
+Requested map load
+Startup barrier: 1/2 collectors connected
+Found Trackmania process id: self.tm_process_id=8220
+Initialize connection to TMInterface 
+Connection to TMInterface unsuccessful for 2.0s
+Connection to TMInterface unsuccessful for 4.0s
+Connection to TMInterface unsuccessful for 6.0s
+Connection to TMInterface unsuccessful for 8.1s
+Connection to TMInterface unsuccessful for 10.1s
+Connected
+Requested map load
+Startup barrier: 2/2 collectors connected
+Startup barrier released at 2/2 collectors
+Startup barrier released at 2/2 collectors
+Rollout lost the game connection (ConnectionAbortedError: [WinError 10053] An established connection was aborted by the software in your host machine), restarting it
+Initialize connection to TMInterface 
+Connected
+
+Warning: learner waited 22.98 seconds for workers to provide memories
+Race time ratio   1.2356156258953144
+
+
+
+ NMG=1264520 
+Race time ratio   7.24363196395518
+ NMG=1264560 
+Race time ratio   7.307677089218823
+ NMG=1264600 
+Race time ratio   7.5791354165432105
+ NMG=1264640 
+
+Race time ratio   7.451256712049316
+ NMG=1264710 
+
+Race time ratio   7.547253167999792
+ NMG=1264750 
+
+Race time ratio   7.250569788761735
+ NMG=1264790 
+
+Race time ratio   7.487389227574899
+ NMG=1264830 
+
+Race time ratio   7.770900214981658
+ NMG=1264870 
+
+Race time ratio   7.427552378913265
+ NMG=1264910 
+
+Race time ratio   7.51885490414017
+ NMG=1264950 
+
+Race time ratio   7.4098274518269
+ NMG=1264993 
+
+Race time ratio   7.679116324582395
+ NMG=1265033 
+
+Race time ratio   7.951296177765213
+ NMG=1265073 
+
+Race time ratio   7.5489557989029175
+ NMG=1265118 
+
+Race time ratio   7.575194895083167
+ NMG=1265158 
+
+Race time ratio   7.804918164544535
+ NMG=1265198 
+
+Race time ratio   7.2601914495852835
+ NMG=1265238 
+
+Race time ratio   7.792330218482609
+ NMG=1265278 
+
+Race time ratio   7.761037316371307
+ NMG=1265322 
+
+Race time ratio   7.666618049451469
+ NMG=1265362 
+
+Race time ratio   7.95377035840567
+ NMG=1265402 
+
+Race time ratio   8.023293810175844
+ NMG=1265445 
+
+Race time ratio   7.77371143123899
+ NMG=1265485 
+
+Race time ratio   8.15886626009016
+ NMG=1265525 
+
+Race time ratio   7.866766900651634
+ NMG=1265565 
+
+Race time ratio   7.621311141702647
+ NMG=1265617 
+
+Race time ratio   7.9518019946398475
+ NMG=1265657 
+
+Race time ratio   7.943061038929622
+ NMG=1265697 
+
+Race time ratio   7.61416889120867
+ NMG=1265737 
+
+Race time ratio   7.588997656211408
+ NMG=1265777 
+
+Race time ratio   8.089497464657937
+ NMG=1265817 
+
+Race time ratio   9.03185955386534
+ NMG=1265857 
+
+Race time ratio   8.920579428593523
+ NMG=1265897 
+
+Race time ratio   8.85150244512726
+ NMG=1265937 
+
+Race time ratio   7.817913547433144
+ NMG=1265977 
+
+Race time ratio   0.06436984407950253
+ NMG=1266017 
+
+Race time ratio   7.423951923385001
+ NMG=1266070 
+
+Race time ratio   6.497431296105384
+ NMG=1266110 
+
+Race time ratio   7.079023135227229
+ NMG=1266165 
+
+Race time ratio   6.286901042280248
+ NMG=1266205 
+
+Race time ratio   7.342009798100297
+ NMG=1266245 
+
+Race time ratio   6.71107763214434
+ NMG=1266285 
+
+Race time ratio   7.035877483684687
+ NMG=1266325 
+
+Race time ratio   7.602766220038661
+ NMG=1266365 
+
+Race time ratio   7.074207749082399
+ NMG=1266405 
+
+Race time ratio   7.277963533526753
+ NMG=1266445 
+
+Race time ratio   6.80770685545349
+ NMG=1266485 
+
+Race time ratio   7.4259810807311295
+ NMG=1266525 
+
+Race time ratio   7.096475371324301
+ NMG=1266565 
+
+Race time ratio   7.342197813609813
+ NMG=1266608 
+
+Race time ratio   7.141249739761003
+ NMG=1266648 
+
+Race time ratio   7.419882461886495
+ NMG=1266688 
+
+Race time ratio   7.028941753519598
+ NMG=1266728 
+
+Race time ratio   7.805051886678694
+ NMG=1266768 
+
+Race time ratio   7.110145518778798
+ NMG=1266808 
+
+Race time ratio   7.4253193974047536
+ NMG=1266848 
+
+Race time ratio   7.0291562543827375
+ NMG=1266888 
+
+Race time ratio   7.1100493434817365
+ NMG=1266928 
+
+Race time ratio   7.0100424842531535
+ NMG=1266968 
+
+Race time ratio   7.180908451478225
+ NMG=1267008 
+
+
+Race time ratio   7.105182346681058
+ NMG=1267048 
+Race time ratio   7.563702052156216
+ NMG=1267088 
+
+Race time ratio   7.48875681878944
+ NMG=1267128 
+
+Race time ratio   7.038455028095871
+ NMG=1267168 
+
+Race time ratio   7.039467719940132
+ NMG=1267208 
+
+Race time ratio   7.12243489740323
+ NMG=1267266 
+
+Race time ratio   7.124130855848812
+ NMG=1267306 
+
+Race time ratio   7.116481528446214
+ NMG=1267346 
+
+Race time ratio   7.01025823043089
+ NMG=1267386 
+
+Race time ratio   7.027698387771326
+ NMG=1267426 
+
+Race time ratio   7.061993624783281
+ NMG=1267466 
+
+Race time ratio   7.610440484891315
+ NMG=1267506 
+
+Race time ratio   7.284742090009909
+ NMG=1267546 
+
+Race time ratio   7.447447360269958
+ NMG=1267586 
+
+Race time ratio   7.102622149334162
+ NMG=1267626 
+
+Race time ratio   7.23788272507518
+ NMG=1267666 
+
+Race time ratio   7.162849451513306
+ NMG=1267710 
+
+Race time ratio   7.190715087310655
+ NMG=1267753 
+
+Race time ratio   7.108227444077339
+ NMG=1267793 
+
+Race time ratio   7.451345440219676
+ NMG=1267833 
+
+Race time ratio   7.1092825034662
+ NMG=1267873 
+
+Race time ratio   7.486276376983833
+ NMG=1267913 
+
+Race time ratio   7.234370671486836
+ NMG=1267953 
+
+Race time ratio   7.575707182953425
+ NMG=1267993 
+
+Race time ratio   7.065347571925358
+ NMG=1268033 
+
+Race time ratio   7.119499231618343
+ NMG=1268073 
+
+Race time ratio   6.946359870256076
+ NMG=1268113 
+
+Race time ratio   7.295937088444684
+ NMG=1268153 
+
+
+Race time ratio   7.325970673214984
+ NMG=1268193 
+Race time ratio   7.11721779979285
+ NMG=1268233 
+
+Race time ratio   7.022361253334673
+
+ NMG=1268273 
+Race time ratio   6.938735031154994
+ NMG=1268313 
+
+Race time ratio   7.651606314929053
+ NMG=1268353 
+
+Race time ratio   7.135774654739008
+ NMG=1268396 
+
+Race time ratio   7.116461764717697
+ NMG=1268436 
+
+Race time ratio   7.035493549990128
+ NMG=1268476 
+
+Race time ratio   7.218065868196251
+ NMG=1268516 
+
+Race time ratio   7.036382214820668
+ NMG=1268556 
+
+Race time ratio   7.127596139858944
+ NMG=1268596 
+
+Race time ratio   7.0792208753737125
+ NMG=1268653 
+
+Race time ratio   7.570204413939846
+ NMG=1268693 
+
+Race time ratio   7.182239338028301
+ NMG=1268733 
+
+Race time ratio   7.677068782514149
+ NMG=1268773 
+
+Race time ratio   7.128151294623632
+ NMG=1268813 
+
+Race time ratio   7.296326602093943
+ NMG=1268853 
+
+Race time ratio   6.996816277825268
+ NMG=1268893 
+
+Race time ratio   7.208945844637551
+ NMG=1268933 
+
+Race time ratio   7.1201569909388285
+ NMG=1268973 
+
+Race time ratio   7.014674356565619
+ NMG=1269013 
+
+Race time ratio   7.08635396400943
+ NMG=1269053 
+
+Race time ratio   7.218027745808623
+ NMG=1269093 
+
+Race time ratio   7.133794489810885
+ NMG=1269133 
+
+Race time ratio   7.253114593597477
+ NMG=1269173 
+
+Race time ratio   7.093828161976925
+ NMG=1269213 
+
+Race time ratio   7.140603001218922
+ NMG=1269253 
+
+Race time ratio   6.986236432816567
+ NMG=1269293 
+
+Race time ratio   6.973133783371011
+ NMG=1269336 
+
+Race time ratio   7.0995130078135915
+ NMG=1269376 
+
+Race time ratio   7.33103484532766
+ NMG=1269416 
+
+Race time ratio   6.857978622486696
+ NMG=1269456 
+
+Race time ratio   7.306739415476977
+ NMG=1269496 
+
+Race time ratio   7.034851340066237
+ NMG=1269536 
+
+Race time ratio   7.397082229760884
+ NMG=1269576 
+
+Race time ratio   7.124380917278998
+ NMG=1269616 
+
+Race time ratio   7.20620141098763
+ NMG=1269656 
+
+Race time ratio   7.008425082740034
+
+ NMG=1269699 
+Race time ratio   7.1088954474901636
+ NMG=1269739 
+
+Race time ratio   7.262658104325145
+
+ NMG=1269779 
+Race time ratio   7.27619144979809
+ NMG=1269819 
+
+Race time ratio   6.9143143594917165
+ NMG=1269862 
+
+Race time ratio   7.091477382345447
+ NMG=1269914 
+
+Race time ratio   7.01397594573774
+ NMG=1269954 
+
+Race time ratio   7.4551499994634565
+ NMG=1269994 
+
+Race time ratio   6.9986842472586535
+ NMG=1270037 
+
+Race time ratio   7.303233087869022
+ NMG=1270077 
+
+Race time ratio   7.13124340347654
+ NMG=1270117 
+
+Race time ratio   7.160468902288742
+ NMG=1270157 
+
+
+Race time ratio   7.293284308116159
+ NMG=1270197 
+Race time ratio   7.099768720637085
+ NMG=1270237 
+
+Race time ratio   6.925729490485897
+
+ NMG=1270277 
+Race time ratio   7.296215055343944
+ NMG=1270320 
+
+
+Race time ratio   7.547431001484924
+ NMG=1270360 
+Race time ratio   7.399079266063415
+ NMG=1270400 
+
+Race time ratio   7.3525746025230765
+
+ NMG=1270440 
+Race time ratio   7.25744126705539
+ NMG=1270480 
+
+Race time ratio   7.37370020537924
+ NMG=1270520 
+
+Race time ratio   7.156615083804698
+ NMG=1270570 
+
+Race time ratio   7.491189629866233
+ NMG=1270610 
+
+Race time ratio   7.082182334981615
+ NMG=1270650 
+
+Race time ratio   7.382534867093319
+ NMG=1270690 
+
+Race time ratio   7.2345749158353625
+ NMG=1270730 
+
+Race time ratio   7.463085938736913
+ NMG=1270770 
+
+Race time ratio   7.050122242544262
+ NMG=1270810 
+
+Race time ratio   7.039980219254016
+ NMG=1270850 
+
+Race time ratio   6.924905981951855
+ NMG=1270890 
+
+Race time ratio   7.246595259793825
+ NMG=1270939 
+
+Race time ratio   6.947529882026824
+ NMG=1270979 
+
+Race time ratio   7.324986422069285
+ NMG=1271019 
+
+Race time ratio   7.157846221425966
+ NMG=1271059 
+
+Race time ratio   7.498300080538763
+ NMG=1271099 
+
+Race time ratio   6.880889611402323
+ NMG=1271142 
+
+Race time ratio   7.505396562925666
+ NMG=1271182 
+
+Race time ratio   6.950479023822644
+ NMG=1271222 
+
+Race time ratio   7.572072276660701
+ NMG=1271262 
+
+Race time ratio   6.853406962189981
+ NMG=1271302 
+
+Race time ratio   7.2553581704371135
+ NMG=1271342 
+
+Race time ratio   7.206082355276881
+ NMG=1271382 
+
+Race time ratio   7.1272616020155635
+ NMG=1271422 
+
+Race time ratio   7.027549020627889
+ NMG=1271462 
+
+Race time ratio   7.540901112039615
+ NMG=1271502 
+
+Race time ratio   7.060585332974331
+ NMG=1271542 
+
+Race time ratio   7.6725663084757905
+ NMG=1271582 
+
+Race time ratio   7.1930379813132
+ NMG=1271622 
+
+Race time ratio   7.601773845851614
+ NMG=1271662 
+
+Race time ratio   7.121982537616085
+ NMG=1271702 
+
+Race time ratio   7.082093213629882
+ NMG=1271748 
+
+Race time ratio   7.126782545714572
+ NMG=1271791 
+
+Race time ratio   7.120060544972672
+ NMG=1271831 
+
+Race time ratio   7.218640290178116
+ NMG=1271871 
+
+Race time ratio   7.171367702359646
+ NMG=1271911 
+
+Race time ratio   7.0248566842266325
+ NMG=1271951 
+
+Race time ratio   7.5605191898186845
+ NMG=1271991 
+
+Race time ratio   7.112787647332118
+ NMG=1272031 
+
+Race time ratio   7.082073180163912
+ NMG=1272074 
+
+Race time ratio   7.067664092020089
+ NMG=1272114 
+
+Race time ratio   7.319626113437978
+ NMG=1272157 
+
+Race time ratio   7.03916881484524
+ NMG=1272200 
+
+Race time ratio   7.163098511676591
+ NMG=1272240 
+
+Race time ratio   7.12164605208736
+ NMG=1272280 
+
+Race time ratio   7.17036686759385
+ NMG=1272320 
+
+Race time ratio   6.962570241156348
+ NMG=1272360 
+
+Race time ratio   7.594508096036957
+ NMG=1272400 
+
+Race time ratio   7.282917543999613
+ NMG=1272440 
+
+Race time ratio   7.622685260261948
+ NMG=1272480 
+
+Race time ratio   7.354555591120433
+
+ NMG=1272520 
+Race time ratio   7.148857076458586
+ NMG=1272563 
+
+Race time ratio   7.1176082334682915
+
+ NMG=1272603 
+Race time ratio   7.124036777917934
+ NMG=1272643 
+
+Race time ratio   7.054581468899757
+ NMG=1272683 
+
+Race time ratio   7.143719591714624
+ NMG=1272733 
+
+Race time ratio   6.964630548147242
+ NMG=1272773 
+
+Race time ratio   7.5182675564478725
+ NMG=1272813 
+
+Race time ratio   6.9045119470282605
+ NMG=1272853 
+
+Race time ratio   7.063906298747866
+ NMG=1272893 
+
+Race time ratio   6.8415112198916805
+ NMG=1272933 
+
+Race time ratio   7.349266543219615
+ NMG=1272973 
+
+Race time ratio   7.2052997262968095
+ NMG=1273013 
+
+Race time ratio   7.15877917694309
+ NMG=1273057 
+
+Race time ratio   7.2040058489335
+ NMG=1273097 
+
+Race time ratio   6.993574780966429
+ NMG=1273137 
+
+Race time ratio   7.482409949305418
+ NMG=1273177 
+
+Race time ratio   7.220175918865456
+ NMG=1273217 
+
+
+Race time ratio   7.064805005426124
+ NMG=1273263 
+Race time ratio   6.889540501420721
+ NMG=1273303 
+
+Race time ratio   7.039690116410026
+
+ NMG=1273343 
+Race time ratio   6.891045842431091
+ NMG=1273383 
+
+Race time ratio   7.149645569334726
+
+ NMG=1273423 
+Race time ratio   7.097212422823574
+ NMG=1273463 
+
+Race time ratio   7.045373234766566
+ NMG=1273503 
+
+Race time ratio   7.042589419318043
+ NMG=1273546 
+
+Race time ratio   7.792759727806254
+ NMG=1273586 
+
+Race time ratio   6.916802850811447
+ NMG=1273630 
+
+Race time ratio   7.097367222861704
+ NMG=1273670 
+
+Race time ratio   7.035780892993891
+ NMG=1273710 
+
+Race time ratio   7.095200633072188
+ NMG=1273750 
+
+Race time ratio   6.971620064928261
+ NMG=1273790 
+
+Race time ratio   7.4163686856748905
+ NMG=1273830 
+
+Race time ratio   7.187683746424131
+ NMG=1273870 
+
+Race time ratio   7.296723948925537
+ NMG=1273910 
+
+Race time ratio   7.108767260023086
+ NMG=1273950 
+
+Race time ratio   7.599736344971659
+ NMG=1273990 
+
+Race time ratio   7.19703299670304
+ NMG=1274030 
+
+Race time ratio   7.112150988844152
+ NMG=1274070 
+
+Race time ratio   7.001174831328668
+ NMG=1274110 
+
+Race time ratio   7.222084346305405
+ NMG=1274153 
+
+Race time ratio   7.161867283908429
+ NMG=1274193 
+
+Race time ratio   7.079335523464838
+ NMG=1274233 
+
+Race time ratio   7.125438301030354
+ NMG=1274273 
+
+Race time ratio   7.121608941741726
+ NMG=1274313 
+
+Race time ratio   6.986830822135954
+ NMG=1274361 
+
+Race time ratio   7.617428230035628
+ NMG=1274401 
+
+Race time ratio   7.071228310300285
+ NMG=1274441 
+
+Race time ratio   7.4683360766256035
+ NMG=1274481 
+
+Race time ratio   7.016551875049242
+ NMG=1274521 
+
+Race time ratio   7.457580011629917
+ NMG=1274561 
+
+Race time ratio   7.482105568816283
+ NMG=1274606 
+
+Race time ratio   7.003410077255144
+ NMG=1274677 
+
+Race time ratio   7.269508701650423
+ NMG=1274717 
+
+Race time ratio   7.0437174333706425
+ NMG=1274757 
+
+Race time ratio   7.8027554765104465
+ NMG=1274797 
+
+Race time ratio   6.972212841142191
+ NMG=1274837 
+
+Race time ratio   7.1596186332411165
+ NMG=1274877 
+
+Race time ratio   6.9753301285662
+ NMG=1274917 
+
+Race time ratio   7.276382565949714
+ NMG=1274957 
+
+Race time ratio   7.039076143607786
+ NMG=1274997 
+
+Race time ratio   7.078849054866193
+ NMG=1275037 
+
+Race time ratio   7.016648593417536
+ NMG=1275080 
+
+Race time ratio   7.032792711672652
+ NMG=1275120 
+
+Race time ratio   7.245324203558313
+ NMG=1275160 
+
+Race time ratio   7.444907683191162
+ NMG=1275200 
+
+Race time ratio   7.011514617147806
+ NMG=1275240 
+
+Race time ratio   7.3099597667743135
+ NMG=1275280 
+
+Race time ratio   7.119778640670776
+ NMG=1275320 
+
+Race time ratio   7.118614168954357
+ NMG=1275360 
+
+Race time ratio   7.078814833592357
+ NMG=1275400 
+
+Race time ratio   7.138509142010901
+ NMG=1275443 
+
+Race time ratio   6.912756294785775
+ NMG=1275483 
+
+Race time ratio   7.216692340457737
+ NMG=1275526 
+
+Race time ratio   7.123034259458262
+ NMG=1275566 
+
+Race time ratio   7.4671636031951945
+ NMG=1275606 
+
+Race time ratio   7.0294479004311325
+ NMG=1275646 
+
+Race time ratio   7.027117818973808
+ NMG=1275686 
+
+Race time ratio   7.119612970869058
+ NMG=1275726 
+
+Race time ratio   7.589376945414179
+ NMG=1275766 
+
+Race time ratio   7.128932127657995
+ NMG=1275806 
+
+Race time ratio   7.086344165623978
+ NMG=1275846 
+
+Race time ratio   7.030491757184132
+ NMG=1275886 
+
+Race time ratio   7.23792616812841
+ NMG=1275926 
+
+Race time ratio   7.174464784871142
+ NMG=1275966 
+
+Race time ratio   7.317686097357841
+ NMG=1276006 
+
+Race time ratio   7.1035155473504235
+ NMG=1276046 
+
+Race time ratio   7.244207902515529
+ NMG=1276086 
+
+Race time ratio   6.985926935277818
+ NMG=1276126 
+
+Race time ratio   7.32013186202341
+ NMG=1276166 
+
+
+Race time ratio   7.603093309177257
+ NMG=1276206 
+Race time ratio   7.227476538722004
+ NMG=1276246 
+
+Race time ratio   7.002999675142968
+
+ NMG=1276286 
+Race time ratio   7.360045391597062
+ NMG=1276329 
+
+
+Race time ratio   7.2849569550026665
+ NMG=1276369 
+Race time ratio   7.108326034187553
+ NMG=1276409 
+
+Race time ratio   7.222022589233186
+
+ NMG=1276449 
+Race time ratio   7.128664394389664
+ NMG=1276489 
+
+Race time ratio   7.099827119180003
+ NMG=1276532 
+
+Race time ratio   7.211681072714672
+ NMG=1276584 
+
+Race time ratio   7.122536818225751
+ NMG=1276624 
+
+Race time ratio   7.5568180561034355
+ NMG=1276664 
+
+Race time ratio   6.989687994077359
+ NMG=1276704 
+
+Race time ratio   7.045852691043358
+ NMG=1276744 
+
+Race time ratio   6.744838800056074
+ NMG=1276784 
+
+Race time ratio   7.056640728999469
+ NMG=1276824 
+
+Race time ratio   6.692854773511692
+ NMG=1276864 
+
+Race time ratio   6.5610896658197895
+ NMG=1276904 
+
+Race time ratio   6.312305146202687
+ NMG=1276944 
+
+Race time ratio   6.2938405329789235
+ NMG=1276987 
+
+Race time ratio   6.340803005544786
+ NMG=1277027 
+
+Race time ratio   6.47952738015986
+ NMG=1277067 
+
+Race time ratio   6.167808313015781
+ NMG=1277107 
+
+Race time ratio   6.470762649767501
+ NMG=1277151 
+
+Race time ratio   7.346638094955131
+ NMG=1277194 
+
+Race time ratio   7.616528238106189
+ NMG=1277234 
+
+Race time ratio   7.182027973216089
+ NMG=1277274 
+
+Race time ratio   7.425176855131732
+ NMG=1277314 
+
+Race time ratio   7.407201317509933
+ NMG=1277354 
+
+Race time ratio   7.380403084055118
+ NMG=1277397 
+
+Race time ratio   7.205996232525218
+ NMG=1277437 
+
+Race time ratio   7.383489436946151
+ NMG=1277477 
+
+Race time ratio   6.966171252692899
+ NMG=1277517 
+
+Race time ratio   7.115016850300951
+ NMG=1277557 
+
+Race time ratio   7.1629608534438445
+ NMG=1277597 
+
+Race time ratio   7.574584718707693
+ NMG=1277637 
+
+Race time ratio   7.321020685958805
+ NMG=1277677 
+
+Race time ratio   7.265607943330416
+ NMG=1277717 
+
+
+Race time ratio   7.3129272933579035
+ NMG=1277757 
+Race time ratio   6.946100967272777
+ NMG=1277797 
+
+Race time ratio   7.103818319651724
+ NMG=1277837 
+
+Race time ratio   7.146186616091413
+ NMG=1277880 
+
+Race time ratio   7.14903969220434
+ NMG=1277920 
+
+Race time ratio   7.216335530502617
+ NMG=1277960 
+
+Race time ratio   7.836583158209826
+ NMG=1278000 
+
+Race time ratio   6.861323885243951
+ NMG=1278046 
+
+Race time ratio   7.71820785476787
+ NMG=1278086 
+
+Race time ratio   7.37940433454248
+ NMG=1278126 
+
+Race time ratio   7.366450740033879
+ NMG=1278166 
+
+Race time ratio   7.206581401739748
+ NMG=1278206 
+
+Race time ratio   7.542238374259118
+ NMG=1278246 
+
+Race time ratio   7.286160950191552
+ NMG=1278286 
+
+Race time ratio   7.57392147335229
+ NMG=1278326 
+
+Race time ratio   7.100990986525397
+ NMG=1278366 
+
+Race time ratio   7.617108396793868
+ NMG=1278406 
+
+Race time ratio   7.1595386184271295
+ NMG=1278446 
+
+Race time ratio   7.210018338112641
+ NMG=1278486 
+
+Race time ratio   6.951827228617247
+ NMG=1278526 
+
+Race time ratio   7.288502760286013
+ NMG=1278566 
+
+Race time ratio   7.095790050489971
+ NMG=1278606 
+
+Race time ratio   7.942965632051676
+ NMG=1278646 
+
+Race time ratio   7.21009441343624
+ NMG=1278686 
+
+Race time ratio   7.371698288332956
+ NMG=1278726 
+
+Race time ratio   6.956198346147576
+ NMG=1278766 
+
+Race time ratio   7.768444276130154
+ NMG=1278806 
+
+Race time ratio   7.147333082011388
+ NMG=1278854 
+
+Race time ratio   7.427455498502241
+ NMG=1278894 
+
+Race time ratio   7.197720323946829
+ NMG=1278934 
+
+Race time ratio   7.113330624436943
+ NMG=1278974 
+
+Race time ratio   7.698929060221875
+
+ NMG=1279014 
+Race time ratio   7.1420633035985865
+ NMG=1279054 
+
+Race time ratio   7.117437722379079
+ NMG=1279094 
+
+Race time ratio   7.175472928985315
+ NMG=1279137 
+
+
+Race time ratio   7.49993780552182
+ NMG=1279177 
+Race time ratio   7.1059507659048
+ NMG=1279217 
+
+Race time ratio   7.036191422713027
+ NMG=1279257 
+
+Race time ratio   6.86350577270836
+ NMG=1279300 
+
+Race time ratio   7.166217149424417
+ NMG=1279343 
+
+Race time ratio   7.011883946179091
+ NMG=1279383 
+
+Race time ratio   7.284765387797603
+ NMG=1279423 
+
+Race time ratio   6.98199870451932
+ NMG=1279463 
+
+Race time ratio   7.124663185795559
+ NMG=1279503 
+
+Race time ratio   6.9600739602390505
+ NMG=1279543 
+
+Race time ratio   7.550063365647134
+ NMG=1279583 
+
+Race time ratio   6.973799604864593
+ NMG=1279623 
+
+Race time ratio   7.085102059261364
+ NMG=1279666 
+
+Race time ratio   7.010927128507206
+ NMG=1279706 
+
+Race time ratio   6.968259746599974
+ NMG=1279746 
+
+Race time ratio   7.1490351412505415
+ NMG=1279808 
+
+Race time ratio   6.878839147329301
+ NMG=1279848 
+
+Race time ratio   7.133144137101317
+ NMG=1279888 
+
+Race time ratio   7.201588986691793
+ NMG=1279928 
+
+Race time ratio   7.304510802561616
+ NMG=1279968 
+
+Race time ratio   7.000883135700958
+ NMG=1280008 
+
+Race time ratio   7.592134252713926
+ NMG=1280048 
+
+Race time ratio   6.982738330426798
+ NMG=1280088 
+
+Race time ratio   7.1934998831364725
+ NMG=1280128 
+
+Race time ratio   7.473868802391534
+ NMG=1280168 
+
+Race time ratio   7.041802560757339
+ NMG=1280231 
+
+Race time ratio   7.140719903100332
+ NMG=1280271 
+
+Race time ratio   6.963641638196165
+ NMG=1280311 
+
+Race time ratio   7.180926059368807
+ NMG=1280351 
+
+Race time ratio   7.242206590599122
+ NMG=1280391 
+
+Race time ratio   7.4638060021860975
+ NMG=1280431 
+
+Race time ratio   7.062840661610102
+ NMG=1280474 
+
+Race time ratio   7.244236061687837
+ NMG=1280514 
+
+Race time ratio   7.105468077432032
+ NMG=1280557 
+
+Race time ratio   7.252138391988401
+ NMG=1280600 
+
+
+Race time ratio   7.143235460621239
+ NMG=1280640 
+Race time ratio   6.886766070562514
+ NMG=1280695 
+
+
+Race time ratio   7.050199830364052
+ NMG=1280735 
+Race time ratio   7.071408810860618
+ NMG=1280775 
+
+Race time ratio   7.362857794668535
+ NMG=1280815 
+
+Race time ratio   7.156764206982931
+ NMG=1280855 
+
+Race time ratio   7.138213573093996
+ NMG=1280895 
+
+Race time ratio   7.148371600979283
+ NMG=1280935 
+
+Race time ratio   7.4957064230283095
+ NMG=1280975 
+
+Race time ratio   6.876331031403092
+ NMG=1281015 
+
+Race time ratio   6.981475590987252
+ NMG=1281055 
+
+Race time ratio   7.0137935658418735
+ NMG=1281095 
+
+Race time ratio   6.986744240565742
+ NMG=1281138 
+
+Race time ratio   6.304588510124516
+ NMG=1281178 
+
+Race time ratio   7.662634750291983
+ NMG=1281218 
+
+Race time ratio   7.532663281377834
+ NMG=1281258 
+
+Race time ratio   7.247468158832076
+ NMG=1281298 
+
+Race time ratio   7.131126812030306
+ NMG=1281338 
+
+Race time ratio   7.15515803141267
+ NMG=1281378 
+
+Race time ratio   6.877895216396406
+ NMG=1281418 
+
+Race time ratio   7.117550509713837
+ NMG=1281470 
+
+Race time ratio   7.068536530103952
+ NMG=1281534 
+
+Race time ratio   7.160926630957751
+ NMG=1281574 
+
+
+Race time ratio   7.513453663275249
+ NMG=1281614 
+Race time ratio   7.0890405114295145
+ NMG=1281672 
+
+Race time ratio   6.987691437343741
+ NMG=1281712 
+
+Race time ratio   7.051846198811093
+ NMG=1281766 
+
+Race time ratio   7.137154879483785
+ NMG=1281806 
+
+Race time ratio   7.33811492069954
+ NMG=1281846 
+
+Race time ratio   6.867315097736973
+ NMG=1281886 
+
+Race time ratio   7.205502332429725
+ NMG=1281926 
+
+Race time ratio   6.9570718125343936
+ NMG=1281966 
+
+Race time ratio   7.240646233143876
+ NMG=1282006 
+
+Race time ratio   6.9939875591209795
+ NMG=1282046 
+
+Race time ratio   7.499699097346105
+ NMG=1282086 
+
+Race time ratio   7.252886206636938
+ NMG=1282126 
+
+Race time ratio   7.442372439565696
+ NMG=1282166 
+
+Race time ratio   7.290716428432163
+ NMG=1282206 
+
+Race time ratio   6.971912488388769
+ NMG=1282253 
+
+Race time ratio   7.503031407406728
+ NMG=1282293 
+
+Race time ratio   7.175851055836972
+ NMG=1282333 
+
+Race time ratio   7.649875997232654
+ NMG=1282373 
+
+Race time ratio   7.282710560981201
+ NMG=1282413 
+
+Race time ratio   7.397074222756668
+ NMG=1282453 
+
+Race time ratio   7.155592601569358
+ NMG=1282493 
+
+Race time ratio   7.2251355768092544
+ NMG=1282533 
+
+Race time ratio   7.128939565040427
+ NMG=1282573 
+
+Race time ratio   7.309772095357622
+ NMG=1282613 
+
+Race time ratio   6.965804356763181
+ NMG=1282653 
+
+Race time ratio   7.535927996386818
+ NMG=1282693 
+
+Race time ratio   6.848168749857196
+ NMG=1282733 
+
+Race time ratio   7.490327429540679
+ NMG=1282773 
+
+Race time ratio   7.220181004483108
+ NMG=1282813 
+
+Race time ratio   7.366699571050205
+ NMG=1282853 
+
+Race time ratio   7.057051268016713
+ NMG=1282893 
+
+Race time ratio   6.840819469969784
+ NMG=1282933 
+
+Race time ratio   6.871099185023931
+ NMG=1282973 
+
+Race time ratio   7.226531310831186
+ NMG=1283013 
+
+Race time ratio   7.2034818465516395
+ NMG=1283053 
+
+Race time ratio   7.580292865734273
+ NMG=1283093 
+
+Race time ratio   7.056895791989698
+ NMG=1283133 
+
+Race time ratio   7.899919960291271
+ NMG=1283173 
+
+Race time ratio   7.013817562838497
+ NMG=1283213 
+
+Race time ratio   7.657233826312589
+ NMG=1283253 
+
+Race time ratio   7.031883244743258
+ NMG=1283293 
+
+Race time ratio   7.2926234780240256
+ NMG=1283336 
+
+Race time ratio   7.048355154480944
+ NMG=1283376 
+
+Race time ratio   7.125057453895128
+ NMG=1283430 
+
+Race time ratio   6.99650106714665
+ NMG=1283470 
+
+Race time ratio   7.3338542159779685
+ NMG=1283510 
+
+Race time ratio   6.826538652044903
+ NMG=1283550 
+
+Race time ratio   7.280800898465994
+ NMG=1283604 
+
+Race time ratio   6.857283538665375
+ NMG=1283644 
+
+Race time ratio   7.347267336365226
+ NMG=1283684 
+
+Race time ratio   6.982657301066466
+ NMG=1283727 
+
+Race time ratio   7.05556287827117
+ NMG=1283770 
+
+Race time ratio   7.033255978948868
+ NMG=1283810 
+
+Race time ratio   7.186466726143006
+ NMG=1283850 
+
+Race time ratio   7.054497622158154
+ NMG=1283901 
+
+Race time ratio   7.189728158226949
+ NMG=1283941 
+
+Race time ratio   7.02931051049555
+ NMG=1283981 
+
+Race time ratio   7.3672714181199135
+ NMG=1284021 
+
+Race time ratio   7.138571682108378
+ NMG=1284064 
+
+Race time ratio   7.623861720330916
+ NMG=1284104 
+
+
+Race time ratio   7.37725861065252
+ NMG=1284144 
+Race time ratio   7.158107191069339
+ NMG=1284196 
+
+Race time ratio   7.112225012911375
+ NMG=1284236 
+
+Race time ratio   6.953562751162844
+ NMG=1284276 
+
+Race time ratio   7.341912507268078
+ NMG=1284316 
+
+Race time ratio   6.987174614987128
+ NMG=1284356 
+
+Race time ratio   7.48822066342625
+ NMG=1284396 
+
+Race time ratio   6.936495202297363
+ NMG=1284436 
+
+Race time ratio   7.848713557579929
+ NMG=1284476 
+
+Race time ratio   7.168406141785268
+ NMG=1284516 
+
+Race time ratio   7.146263219132768
+ NMG=1284559 
+
+Race time ratio   7.205145246758011
+ NMG=1284599 
+
+Race time ratio   7.209673482683791
+ NMG=1284639 
+
+Race time ratio   6.939009827158855
+ NMG=1284679 
+
+Race time ratio   6.962917876723792
+ NMG=1284719 
+
+Race time ratio   7.193856916942082
+ NMG=1284773 
+
+Race time ratio   7.1859024515022645
+ NMG=1284813 
+
+Race time ratio   7.792813049505811
+ NMG=1284853 
+
+
+Race time ratio   7.231400220957548
+ NMG=1284893 
+Race time ratio   7.461347490074209
+ NMG=1284933 
+
+Race time ratio   7.458277305457331
+ NMG=1284973 
+
+Race time ratio   7.071545459900816
+ NMG=1285023 
+
+Race time ratio   7.067344901818304
+ NMG=1285063 
+
+Race time ratio   7.13402260224035
+ NMG=1285132 
+
+Race time ratio   6.995603348638736
+ NMG=1285172 
+
+Race time ratio   7.203233795182084
+ NMG=1285212 
+
+Race time ratio   7.002183998335923
+ NMG=1285252 
+
+Race time ratio   7.36008743052135
+ NMG=1285292 
+
+Race time ratio   7.138752981696691
+ NMG=1285332 
+
+Race time ratio   7.347754526223857
+ NMG=1285372 
+
+Race time ratio   7.240853389205973
+ NMG=1285412 
+
+Race time ratio   7.465890893863166
+ NMG=1285452 
+
+Race time ratio   7.056592148033512
+ NMG=1285492 
+
+
+
+
+
+
+
+
