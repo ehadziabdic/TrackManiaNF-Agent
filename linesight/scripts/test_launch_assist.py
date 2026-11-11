@@ -49,6 +49,18 @@ def test_disabled_never_changes_the_action():
     assert assisted_action(7, 0.0, 0, enabled=False) == 7
 
 
+def test_whole_rollout_window_is_an_anti_stall():
+    # launch_assist_max_actions is raised to cover the whole rollout, which
+    # turns the helper into a general anti-stall: slow states anywhere get
+    # throttle with the policy steering kept, so a greedy policy cannot
+    # deadlock itself by holding a steer-only action until the car stops.
+    window = 1_000_000
+    assert assisted_action(5, 0.0, 5000, max_actions=window) == 2
+    assert assisted_action(5, 1.9, 5000, max_actions=window) == 2
+    assert assisted_action(5, 2.0, 5000, max_actions=window) == 5
+    assert assisted_action(8, 0.0, 5000, max_actions=window) == 2
+
+
 if __name__ == "__main__":
     failures = 0
     tests = [name for name in globals() if name.startswith("test_") and callable(globals()[name])]

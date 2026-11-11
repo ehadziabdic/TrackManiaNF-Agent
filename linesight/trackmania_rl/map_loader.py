@@ -136,6 +136,68 @@ def get_checkpoint_positions_from_gbx(map_path: str):
     return checkpoint_positions
 
 
+_CHECKPOINT_POSITIONS_CACHE = {}
+
+
+def get_checkpoint_positions_from_gbx_cached(map_path: str):
+    """Same as get_checkpoint_positions_from_gbx, but parsed once per map.
+
+    Parsing the gbx is not free, and both the checkpoint sync and the finish
+    zone lookup need the same blocks.
+    """
+    if map_path not in _CHECKPOINT_POSITIONS_CACHE:
+        _CHECKPOINT_POSITIONS_CACHE[map_path] = get_checkpoint_positions_from_gbx(map_path)
+    return _CHECKPOINT_POSITIONS_CACHE[map_path]
+
+
+def finish_zone_idx_from_checkpoints(
+    zone_centers: npt.NDArray,
+    checkpoint_positions,
+    max_checkpoint_distance_m: float = 12.0,
+    last_real_zone: int = None,
+) -> int:
+    """Virtual zone index of the finish arch, derived from the map's checkpoints.
+
+    The reference polyline keeps going after the finish arch: on A13 it runs
+    another 241 m downhill, so the end of the polyline is NOT the finish line.
+    The map's own checkpoint blocks are authoritative, and the highest-indexed
+    one is the finish arch.
+
+    A checkpoint only counts if it really sits on the line (within
+    max_checkpoint_distance_m, the same tolerance the checkpoint sync uses) and
+    if it matches a real zone rather than the extrapolated tail.
+    """
+    if last_real_zone is None:
+        last_real_zone = max(
+            0, len(zone_centers) - config_copy.n_zone_centers_extrapolate_after_end_of_map - 1
+        )
+    best_idx = None
+    for checkpoint_position in checkpoint_positions:
+        distances = np.linalg.norm(zone_centers - checkpoint_position, axis=1)
+        idx = int(distances.argmin())
+        if float(distances[idx]) > max_checkpoint_distance_m:
+            # This block does not sit on the reference line, so it is not one
+            # of the map's checkpoints as far as this line is concerned.
+            continue
+        if idx > last_real_zone:
+            # Only the extrapolated tail matches this checkpoint.
+            continue
+        if best_idx is None or idx > best_idx:
+            best_idx = idx
+    if best_idx is None:
+        return last_real_zone
+    return best_idx
+
+
+def find_finish_zone_idx(zone_centers: npt.NDArray, map_path: str) -> int:
+    """Virtual zone index of the finish arch for the given map and line."""
+    try:
+        checkpoint_positions = get_checkpoint_positions_from_gbx_cached(map_path)
+    except Exception:
+        return len(zone_centers) - config_copy.n_zone_centers_extrapolate_after_end_of_map - 1
+    return finish_zone_idx_from_checkpoints(zone_centers, checkpoint_positions)
+
+
 def sync_virtual_and_real_checkpoints(zone_centers: npt.NDArray, map_path: str):
     """
     Given a challenge.gbx file and a list of VCP, return:
@@ -148,7 +210,7 @@ def sync_virtual_and_real_checkpoints(zone_centers: npt.NDArray, map_path: str):
     next_real_checkpoint_positions = np.zeros((len(zone_centers), 3))
     max_allowable_distance_to_real_checkpoint = 9999999 * np.ones(len(zone_centers))
     if config_copy.sync_virtual_and_real_checkpoints:
-        checkpoint_positions = get_checkpoint_positions_from_gbx(map_path)
+        checkpoint_positions = get_checkpoint_positions_from_gbx_cached(map_path)
         for checkpoint_position in checkpoint_positions:
             dist_vcp_cp = np.linalg.norm(zone_centers - checkpoint_position, axis=1)
             while np.min(dist_vcp_cp) < 12:

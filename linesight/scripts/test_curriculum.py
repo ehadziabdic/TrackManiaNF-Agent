@@ -138,6 +138,73 @@ def test_reset_clears_states_but_keeps_counters():
     assert c.n_captured == 1
 
 
+def test_dense_seeded_spans_do_not_evict_the_whole_track_ladder():
+    # Real A13 numbers: 10 m ladder (~292 states) plus two dense 0.5 m spans
+    # (~181 and ~251 states). With the old 320 cap every ladder state below
+    # the spans was deleted and training saw only the last 430 m.
+    c = Curriculum(
+        enabled=True, spacing_zones=20, max_states=900, start_line_fraction=0.5, min_speed=0.0,
+        seed_map_substring="m", seed_zone_range=(7000, 7180), seed_capture_spacing_zones=1,
+        takeoff_seed_map_substring="m", takeoff_seed_zone_range=(7500, 7750),
+        takeoff_seed_capture_spacing_zones=1,
+    )
+    for i in range(300):
+        assert c.note_progress("m", 100 + i * 20, 50.0, f"ladder{i}") is True
+    for z in range(7000, 7181):
+        c.note_progress("m", z, 50.0, f"seed{z}")
+    for z in range(7500, 7751):
+        c.note_progress("m", z, 50.0, f"takeoff{z}")
+    assert min(c.states["m"]) == 100, min(c.states["m"])
+    assert len(c.states["m"]) == 300 + 181 + 251
+
+
+def test_seeded_states_stay_out_of_the_uniform_and_frontier_pools():
+    c = Curriculum(
+        enabled=True, spacing_zones=20, max_states=900, start_line_fraction=0.0, min_speed=0.0,
+        seed_map_substring="m", seed_zone_range=(1000, 1100), seed_capture_spacing_zones=1,
+        seed_start_fraction=0.0, frontier_fraction=0.0,
+        takeoff_seed_map_substring="m", takeoff_seed_zone_range=(2000, 2100),
+        takeoff_seed_capture_spacing_zones=1, takeoff_seed_start_fraction=0.0,
+    )
+    for z in (100, 200, 300):
+        c.note_progress("m", z, 50.0, f"ladder{z}")
+    for z in range(1000, 1101):
+        c.note_progress("m", z, 50.0, f"seed{z}")
+    for z in range(2000, 2101):
+        c.note_progress("m", z, 50.0, f"takeoff{z}")
+    rng = random.Random(11)
+    picked = {c.select("m", "line", rng=rng)[1] for _ in range(500)}
+    assert picked == {100, 200, 300}, picked
+
+
+def test_uniform_falls_back_to_seeded_states_when_the_ladder_is_empty():
+    c = Curriculum(
+        enabled=True, spacing_zones=20, max_states=50, start_line_fraction=0.0, min_speed=0.0,
+        seed_map_substring="m", seed_zone_range=(1000, 1010), seed_capture_spacing_zones=1,
+        seed_start_fraction=0.0, frontier_fraction=0.0,
+    )
+    for z in range(1000, 1011):
+        c.note_progress("m", z, 50.0, f"seed{z}")
+    picked = {c.select("m", "line", rng=random.Random(3))[1] for _ in range(100)}
+    assert picked and picked <= set(range(1000, 1011)), picked
+
+
+def test_seeded_start_still_uses_only_the_spawn_span():
+    c = Curriculum(
+        enabled=True, spacing_zones=20, max_states=900, start_line_fraction=0.0, min_speed=0.0,
+        seed_map_substring="m", seed_zone_range=(1000, 1100), seed_capture_spacing_zones=1,
+        seed_spawn_zone_range=(1000, 1020), seed_start_fraction=1.0, frontier_fraction=0.0,
+    )
+    for z in (100, 200):
+        c.note_progress("m", z, 50.0, f"ladder{z}")
+    for z in range(1000, 1101):
+        c.note_progress("m", z, 50.0, f"seed{z}")
+    rng = random.Random(5)
+    picked = {c.select("m", "line", rng=rng)[1] for _ in range(200)}
+    assert picked <= set(range(1000, 1021)), picked
+    assert len(picked) > 1
+
+
 if __name__ == "__main__":
     failures = 0
     for name, fn in sorted(globals().items()):

@@ -1,1 +1,11 @@
 ERROR: The process "TmForever.exe" not found.
+Traceback (most recent call last):
+  File "C:\Users\eminha\Documents\Projects\RL\Trackmania\linesight\scripts\train.py", line 143, in <module>
+    learner_process_fn(
+  File "C:\Users\eminha\Documents\Projects\RL\Trackmania\linesight\trackmania_rl\multiprocess\learner_process.py", line 464, in learner_process_fn
+    ) = buffer_management.fill_buffer_from_rollout_with_n_steps_rule(
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\eminha\Documents\Projects\RL\Trackmania\linesight\trackmania_rl\buffer_management.py", line 104, in fill_buffer_from_rollout_with_n_steps_rule
+    if float(np.sum(rollout_results["state_float"][i][25:29])) < 0.5:
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+IndexError: list index out of range

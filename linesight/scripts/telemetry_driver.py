@@ -183,7 +183,8 @@ def main():
         )
         print(
             f"rollout {i}: reason={results[-1]['end_reason']} finished={results[-1]['finished']} "
-            f"duration={results[-1]['duration_s']}s furthest_zone={results[-1]['furthest_zone_idx']}",
+            f"race_time={results[-1]['race_time_ms']}ms "
+            f"wall_clock={results[-1]['duration_s']}s furthest_zone={results[-1]['furthest_zone_idx']}",
             flush=True,
         )
 

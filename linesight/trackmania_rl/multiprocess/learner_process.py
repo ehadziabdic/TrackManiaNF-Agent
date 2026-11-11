@@ -36,6 +36,35 @@ from trackmania_rl.buffer_utilities import make_buffers, resize_buffers
 from trackmania_rl.map_reference_times import reference_times
 
 
+def _mean_action_gap(q_values) -> float:
+    """Mean top-action gap of the Q values, robust to ragged/1-D payloads."""
+    try:
+        arr = np.asarray(q_values, dtype=np.float32)
+    except Exception:
+        return 0.0
+    if arr.ndim != 2 or arr.size == 0:
+        return 0.0
+    return float(-(arr - arr.max(axis=1, keepdims=True)).mean())
+
+
+def _q_value_starting_frame_stats(end_race_stats) -> dict:
+    """Starting-frame Q values that are actually present in end_race_stats.
+
+    A rollout can end before its first action is computed, for example when a
+    curriculum spawn is already off track and the off-track check fires on the
+    first run step. In that case the q_value_*_starting_frame keys were never
+    written, and an unconditional lookup crashes the learner (seen at
+    2026-11-11 14:33). Skipping the missing keys keeps the learner alive; the
+    empty rollout still contributes no q-value stats.
+    """
+    stats = {}
+    for i in [0]:
+        key = f"q_value_{i}_starting_frame"
+        if key in end_race_stats:
+            stats[key] = end_race_stats[key]
+    return stats
+
+
 def learner_process_fn(
     rollout_queues,
     uncompiled_shared_network,
@@ -308,6 +337,10 @@ def learner_process_fn(
             getattr(config_copy, "engineered_airborne_reward_schedule", [(0, 0.0)]),
             accumulated_stats["cumul_number_frames_played"],
         )
+        engineered_grounded_reward = utilities.from_linear_schedule(
+            getattr(config_copy, "engineered_grounded_reward_schedule", [(0, 0.0)]),
+            accumulated_stats["cumul_number_frames_played"],
+        )
         gamma = utilities.from_linear_schedule(config_copy.gamma_schedule, accumulated_stats["cumul_number_frames_played"])
 
         # ===============================================
@@ -345,9 +378,7 @@ def learner_process_fn(
             f"explo_race_finished_{map_status}_{map_name}" if is_explo else f"eval_race_finished_{map_status}_{map_name}": end_race_stats[
                 "race_finished"
             ],
-            f"mean_action_gap_{map_name}": -(
-                np.array(rollout_results["q_values"]) - np.array(rollout_results["q_values"]).max(axis=1, initial=None).reshape(-1, 1)
-            ).mean(),
+            f"mean_action_gap_{map_name}": _mean_action_gap(rollout_results["q_values"]),
             f"single_zone_reached_{map_status}_{map_name}": rollout_results["furthest_zone_idx"],
             "instrumentation__answer_normal_step": end_race_stats["instrumentation__answer_normal_step"],
             "instrumentation__answer_action_step": end_race_stats["instrumentation__answer_action_step"],
@@ -363,7 +394,10 @@ def learner_process_fn(
         print("Race time ratio  ", race_stats_to_write[f"race_time_ratio_{map_name}"])
 
         if not is_explo:
-            race_stats_to_write[f"avg_Q_{map_status}_{map_name}"] = np.mean(rollout_results["q_values"])
+            q_values = rollout_results["q_values"]
+            race_stats_to_write[f"avg_Q_{map_status}_{map_name}"] = (
+                float(np.mean(q_values)) if q_values else float("nan")
+            )
 
         if end_race_stats["race_finished"]:
             race_stats_to_write[f"{'explo' if is_explo else 'eval'}_race_time_finished_{map_status}_{map_name}"] = (
@@ -392,8 +426,8 @@ def learner_process_fn(
                             100 * (end_race_stats["race_time"] / 1000) / reference_time
                         )
 
-        for i in [0]:
-            race_stats_to_write[f"q_value_{i}_starting_frame_{map_name}"] = end_race_stats[f"q_value_{i}_starting_frame"]
+        for key, value in _q_value_starting_frame_stats(end_race_stats).items():
+            race_stats_to_write[f"{key}_{map_name}"] = value
         if not is_explo:
             for i, split_time in enumerate(
                 [
@@ -479,6 +513,7 @@ def learner_process_fn(
                 engineered_takeoff_reward,
                 engineered_brake_penalty,
                 engineered_airborne_reward,
+                engineered_grounded_reward,
             )
 
             accumulated_stats["cumul_number_memories_generated"] += number_memories_added_train + number_memories_added_test

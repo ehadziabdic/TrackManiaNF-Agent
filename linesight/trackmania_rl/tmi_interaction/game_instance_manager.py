@@ -492,6 +492,9 @@ class GameInstanceManager:
             self.next_real_checkpoint_positions,
             self.max_allowable_distance_to_real_checkpoint,
         ) = map_loader.sync_virtual_and_real_checkpoints(zone_centers, map_path)
+        # The finish arch, in virtual zone index terms. The reference polyline
+        # runs past the arch, so the end of the polyline is not the finish.
+        self.latest_finish_zone_idx = map_loader.find_finish_zone_idx(zone_centers, map_path)
 
     def rollout(self, exploration_policy: Callable, map_path: str, zone_centers: npt.NDArray, update_network: Callable):
         (
@@ -501,10 +504,15 @@ class GameInstanceManager:
             normalized_vector_along_track_axis,
         ) = map_loader.precalculate_virtual_checkpoints_information(zone_centers)
 
-        # Index of the last real centerline point, which is the finish line.
-        # update_current_zone_idx can never exceed it because it refuses to enter
-        # the virtual zones extrapolated after the end of the map.
-        finish_zone_idx = len(zone_centers) - config_copy.n_zone_centers_extrapolate_after_end_of_map - 1
+        # Index of the finish arch, in virtual zone index terms. It comes from
+        # the map's own checkpoint blocks: the reference polyline keeps going
+        # for another 241 m after the arch on A13, so the end of the polyline
+        # is not the finish line. update_current_zone_idx can never exceed the
+        # last real zone because it refuses to enter the virtual zones
+        # extrapolated after the end of the map.
+        finish_zone_idx = getattr(self, "latest_finish_zone_idx", None)
+        if finish_zone_idx is None:
+            finish_zone_idx = len(zone_centers) - config_copy.n_zone_centers_extrapolate_after_end_of_map - 1
 
         self.ensure_game_launched()
         if time.perf_counter() - self.last_game_reboot > config_copy.game_reboot_interval:
@@ -535,6 +543,7 @@ class GameInstanceManager:
             "input_w": [],
             "actions": [],
             "action_was_greedy": [],
+            "action_was_assisted": [],
             "car_gear_and_wheels": [],
             "q_values": [],
             "meters_advanced_along_centerline": [],
@@ -732,8 +741,14 @@ class GameInstanceManager:
                     # Step 4: capture the takeoff frame. Only acts on the A13 launch
                     # window (zones 4780-5130 by default). Stores the heading error
                     # and lateral velocity at that frame, and a small negative bonus.
+                    # The ground latch is updated on every frame, outside the
+                    # window test: it used to be updated inside the
+                    # "self._prev_grounded > 0" guard, so the first airborne
+                    # frame (which is every rollout's first frame, the car
+                    # spawns airborne) latched the detector off for the rest of
+                    # the rollout and the shaping never fired at all.
+                    grounded_now = int(sum(1 for ws in wheel_state if ws.has_ground_contact))
                     if getattr(config_copy, "takeoff_shaping_enabled", True) and self._prev_grounded > 0:
-                        grounded_now = int(sum(1 for ws in wheel_state if ws.has_ground_contact))
                         if grounded_now == 0 and config_copy.takeoff_zone_lo <= current_zone_idx <= config_copy.takeoff_zone_hi:
                             axis_idx = min(max(current_zone_idx - 1, 0), len(normalized_vector_along_track_axis) - 1)
                             axis_vec = normalized_vector_along_track_axis[axis_idx]
@@ -752,10 +767,7 @@ class GameInstanceManager:
                             rollout_results["takeoff_idx"] = (
                                 len(rollout_results["actions"]) - 1 if rollout_results["actions"] else None
                             )
-                        self._prev_grounded = grounded_now
-                        if rollout_results.get("takeoff_idx") is not None:
-                            # prints useful signal if telemetry not enabled
-                            pass
+                    self._prev_grounded = grounded_now
                     rollout_results["current_zone_idx"].append(current_zone_idx)
 
                     meters_in_current_zone = np.clip(
@@ -1045,18 +1057,19 @@ class GameInstanceManager:
                                 self.iface.unrequest_frame()
                                 frame_expected = False
 
-                            rollout_results["current_zone_idx"].append(
-                                len(zone_centers) - config_copy.n_zone_centers_extrapolate_after_end_of_map
-                            )
+                            rollout_results["current_zone_idx"].append(finish_zone_idx)
                             rollout_results["frames"].append(np.nan)
                             rollout_results["input_w"].append(np.nan)
                             rollout_results["actions"].append(np.nan)
                             rollout_results["action_was_greedy"].append(np.nan)
+                            rollout_results["action_was_assisted"].append(False)
                             rollout_results["car_gear_and_wheels"].append(np.nan)
+                            # Credit the distance actually driven to the finish
+                            # arch. Using the end of the polyline credited 241 m
+                            # of phantom progress, which was +2.41 of reward on
+                            # top of the finish bonus.
                             rollout_results["meters_advanced_along_centerline"].append(
-                                distance_from_start_track_to_prev_zone_transition[
-                                    len(zone_centers) - config_copy.n_zone_centers_extrapolate_after_end_of_map
-                                ]
+                                distance_from_start_track_to_prev_zone_transition[finish_zone_idx]
                             )
 
                     # ============================
@@ -1125,6 +1138,10 @@ class GameInstanceManager:
                         # An assisted action is a behavior intervention, not the
                         # greedy action, so the n-step window must stop here.
                         rollout_results["action_was_greedy"].append(action_was_greedy and not action_was_assisted)
+                        # The buffer skips these transitions: the substituted
+                        # action is not the policy's choice, so training on it
+                        # teaches the policy to drive on actions it did not pick.
+                        rollout_results["action_was_assisted"].append(bool(action_was_assisted))
                         rollout_results["car_gear_and_wheels"].append(sim_state_car_gear_and_wheels)
                         rollout_results["q_values"].append(q_values)
                         rollout_results["state_float"].append(floats)

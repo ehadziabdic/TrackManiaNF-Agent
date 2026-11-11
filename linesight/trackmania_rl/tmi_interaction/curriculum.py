@@ -147,6 +147,23 @@ class Curriculum:
             return None
         return int(lo), int(hi)
 
+    def _in_seeded_span(self, map_path: str, zone_idx: int) -> bool:
+        """True when the zone belongs to a densely seeded span.
+
+        Seeded spans have their own rollout budget (``seed_start_fraction`` and
+        ``takeoff_seed_start_fraction``).  They must not also enter the general
+        frontier/uniform pools: at 0.5 m capture spacing they would otherwise
+        outnumber the 10 m ladder and turn most state starts into repeats of
+        the same short section.
+        """
+        seed_span = self._seed_zone_span(map_path)
+        if seed_span is not None and seed_span[0] <= zone_idx <= seed_span[1]:
+            return True
+        takeoff_span = self._takeoff_zone_span(map_path)
+        if takeoff_span is not None and takeoff_span[0] <= zone_idx <= takeoff_span[1]:
+            return True
+        return False
+
     # ------------------------------------------------------------------
     # capture
     # ------------------------------------------------------------------
@@ -266,11 +283,16 @@ class Curriculum:
                 return per_map[zone_idx][1], zone_idx
 
         zones = sorted(per_map)
+        # Keep the densely seeded spans out of the general pools; they have
+        # their own start budgets above. Fall back to everything if the ladder
+        # itself is still empty.
+        ladder = [z for z in zones if not self._in_seeded_span(map_path, z)]
+        pool_source = ladder or zones
         if rng.random() < self.frontier_fraction:
-            pool = zones[-self.frontier_window :]
+            pool = pool_source[-self.frontier_window :]
             self.n_frontier_starts += 1
         else:
-            pool = zones
+            pool = pool_source
             self.n_uniform_starts += 1
         zone_idx = rng.choice(pool)
         self.n_state_starts += 1

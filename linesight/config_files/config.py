@@ -98,9 +98,17 @@ engineered_close_to_vcp_reward_schedule = [
 ]
 # 2026-11-11 Step 5: disabled for the validation run so the
 # finish/off-track metrics attribute cleanly to Steps 1-4.
+# 2026-11-11 19:20 (Phase A): the tax is now windowed. A blanket tax would
+# punish the reference lap, which flips 41 to 50 percent of its steer pairs in
+# the boost and final sections. In the diagonal and the tube it flips 5.6 and
+# 0.0 percent, while the policy flips 34.6 and 39.7 percent, so the window
+# belongs there. The value stays 0.0 (the tax is off) until Phase B turns it
+# on, and the window is only read when it is on.
 engineered_steering_flip_reward_schedule = [
     (0, 0.0),
 ]
+engineered_steering_flip_reward_zone_lo = None
+engineered_steering_flip_reward_zone_hi = None
 # Explicit bonus for staying planted (all wheels down, low lateral speed, low
 # yaw rate) inside the seeded boost span. Rewards a stable entry and exit of
 # the turbo pads, where crashing is the common failure mode.
@@ -202,9 +210,14 @@ frames_before_save_best_runs = 0
 curriculum_enabled = True
 curriculum_state_spacing_m = 10  # capture a new state every 10 m of new progress
 # 2026-11-09: 64 states was a 640 m ladder, so on a 2.9 km map the cap evicted
-# the whole track and left only the finish. 320 covers the full map at 10 m
-# spacing (291 states) and never trims the beginning.
-curriculum_max_states = 320
+# the whole track and left only the finish.
+# 2026-11-11 13:00 fix: 320 was still too small. The seeded boost span
+# (5550-5730, every 0.5 m = ~181 states) and takeoff span (4850-5100,
+# every 0.5 m = ~251 states) alone exceed 320, so the cap evicted every
+# ordinary 10 m ladder state from the start of the track. The live run was
+# training on a ladder covering only 2482-2912 m (the last 430 m of 2917 m).
+# 900 holds the 10 m ladder (~292) plus both dense seeded spans (~432).
+curriculum_max_states = 900
 curriculum_start_line_fraction = 0.35  # 35 percent of rollouts still start from the line
 curriculum_frontier_window = 32  # spread starts over the last 320 m, not the last 60 m
 # Half the state starts on the frontier, half uniform over the whole ladder, so
@@ -220,10 +233,12 @@ curriculum_finish_margin_m = 50
 
 # ==== Launch assist ===========================================================
 # TMNF reverses at standstill when brake is held (actions 6 to 11). Force
-# accelerate for the first actions of a rollout while the car is slow, keeping
-# the policy's steering choice. 40 actions is 2 s at 50 ms per action.
+# accelerate while the car is slow, keeping the policy's steering choice.
+# The window covers the whole rollout (1M actions), so this is also an
+# anti-stall: a greedy policy that holds a steer-only action and coasts to a
+# stop (observed 8-16 m before the finish block) gets throttle and drives on.
 launch_assist_enabled = True
-launch_assist_max_actions = 40
+launch_assist_max_actions = 1_000_000
 launch_assist_min_forward_speed_m_per_s = 2.0
 
 plot_race_time_left_curves = False
@@ -377,8 +392,8 @@ map_cycle += [
     # repeat(("B05", '"Official Maps\Green\B05-Race.Challenge.Gbx"', "B05-Race_10m_cl.npy", False, True), 1),
     # repeat(("hock", "ESL-Hockolicious.Challenge.Gbx", "ESL-Hockolicious_0.5m_cl2.npy", True, True), 4),
     # repeat(("hock", "ESL-Hockolicious.Challenge.Gbx", "ESL-Hockolicious_0.5m_cl2.npy", False, True), 1),
-    repeat(("A13", '"A13-Race.Challenge.Gbx"', "A13-Race_0.5m_cl_ext3.npy", True, True), 4),
-    repeat(("A13", '"A13-Race.Challenge.Gbx"', "A13-Race_0.5m_cl_ext3.npy", False, True), 1),
+    repeat(("A13", '"A13-Race.Challenge.Gbx"', "A13-Race_0.5m_cl_ext5.npy", True, True), 4),
+    repeat(("A13", '"A13-Race.Challenge.Gbx"', "A13-Race_0.5m_cl_ext5.npy", False, True), 1),
     # repeat(("A02", f'"Official Maps\A02-Race.Challenge.Gbx"', "A02-Race_0.5m_cl2.npy", False, False), 1),
     # repeat(("yellowmile", f'"The Yellow Mile_.Challenge.Gbx"', "YellowMile_0.5m_cl.npy", False, False), 1),
     # repeat(("te86", f'"te 86.Challenge.Gbx"', "te86_0.5m_cl.npy", False, False), 1),
@@ -452,8 +467,17 @@ curriculum_height_delta_min_m = -2.0
 # completely airborne for more than 1 s while falling below the reference line.
 final_straight_off_platform_enabled = True
 final_straight_min_zone = 5450
-final_straight_platform_x_center = 368.0
-final_straight_platform_half_width_m = 18.0
+# 2026-11-11 19:20 (Phase A): the corridor is re-measured from the telemetry.
+# The left barrier of the final straight is at x 354.1-356.5 (the car stops
+# there after the wall hit), the right side is safe to at least x 378.6, and the
+# 32.33 s reference lap crosses the finish gate at x 369.1. The old band
+# (368 +/- 18, that is 350 to 386) had the real wall INSIDE it, so a wall hit
+# could never be detected and the car ground along it until the rollout timed
+# out. The new band is 356 to 384, which contains the reference lane and
+# excludes the barrier. Do not narrow it below 14: the reference lap runs 11 to
+# 13 m right of x=368.
+final_straight_platform_x_center = 370.0
+final_straight_platform_half_width_m = 14.0
 final_straight_below_line_m = 0.0
 final_straight_all_wheels_off_cutoff_ms = 1000
 
@@ -465,7 +489,16 @@ takeoff_seed_capture_spacing_zones = 1
 takeoff_seed_start_fraction = 0.10
 
 # Step 4 (user 2026-11-11): one-time takeoff alignment shaping
-takeoff_shaping_enabled = True
+# 2026-11-11 19:20 (Phase A): switched off. The ground latch that triggers it
+# was updated inside its own "already latched" guard, so the first airborne
+# frame (which is every rollout's first frame, the car spawns airborne) turned
+# it off for the rest of the rollout: it fired in 558 of 559 replayed rollouts
+# as never. The latch bug is fixed in game_instance_manager.py, but the shaping
+# itself is not what makes the agent brake (that braking belongs to the
+# 13:55 and 14:06 checkpoints, and the 18:10 weights brake 0 of 14 frames
+# there), and the reference lap was flown with airtime. It stays off until
+# there is evidence that a takeoff alignment term helps.
+takeoff_shaping_enabled = False
 takeoff_zone_lo = 4780
 takeoff_zone_hi = 5130
 engineered_takeoff_reward_schedule = [
@@ -473,14 +506,47 @@ engineered_takeoff_reward_schedule = [
 ]
 
 # Step 5 follow-up (user 2026-11-11): discourage brake actions on the final
-# straight and approach (zones >= 5530). Small per-frame tax; -0.05.
+# straight and approach (now zones >= 5000, see below). Small per-frame tax; -0.05.
 engineered_brake_penalty_schedule = [
     (0, -0.05),
 ]
+# 2026-11-11 19:20 (Phase A): the tax now has a window, not only a lower
+# bound. The lower bound at 5680 charged the reference lap for its own
+# finishing technique (it brakes 72 percent of its frames from 5680 on and
+# still finishes in 32.33 s), while saying nothing about the braking in the
+# fly window, where the reference lap brakes 0.0 percent and the policy brakes
+# 48.7 percent. The live window is set further down, with the other brake tax
+# values.
 
-# User 2026-11-11: enable an airborne bonus on the final section only (the last
-# area where flying tends to be the good line). 0.02 per airborne frame.
+# 2026-11-11 13:00 rollback: the air reward (zones 0-4450 + fly window
+# 5050-5450) and the grounded bonus were introduced at 04:02/04:34 and the
+# measured finish rate fell from 71-85% to 3-10%. The air term paid +0.02 per
+# engine frame while fully airborne with no distance-to-line gate, so flying
+# off the road before the tunnel (no off-track check there) earned about +1.6
+# before the 2 s no-VCP cutoff, which is half a finish bonus for crashing.
+# Both terms are switched off to restore the 03:59 recipe; the shaping and the
+# one-time takeoff alignment stay.
 engineered_airborne_reward_schedule = [
-    (0, 0.02),
+    (0, 0.0),
 ]
-engineered_airborne_zone_lo = 4500
+engineered_airborne_zone_lo = 0
+engineered_airborne_tunnel_lo = 4450
+engineered_airborne_tunnel_hi = 5050
+engineered_airborne_fly_lo = 5050
+engineered_airborne_fly_hi = 5450
+# Brake tax window. 2026-11-11 21:55 (Phase B1): moved from "zones >= 5680"
+# to the fly window 5050-5450. The old window charged the reference lap for
+# its own finishing technique (it brakes 72 percent of its frames from 5680 on
+# and still finishes in 32.33 s) and said nothing about the braking in the
+# fly window, where the reference lap brakes 0.0 percent and holds 116.8 m/s
+# while the policy brakes 34.7 percent in the tube and 38.3 percent in the
+# descent.
+engineered_brake_penalty_zone_lo = 5050
+engineered_brake_penalty_zone_hi = 5450
+# Bonus once the car is back down (eval data: touchdown ~zone 5450),
+# gated on forward speed so it does not pay a slow crawl.
+engineered_grounded_reward_schedule = [
+    (0, 0.0),
+]
+engineered_grounded_zone_lo = 5450
+engineered_grounded_min_forward_speed_m_per_s = 40.0
