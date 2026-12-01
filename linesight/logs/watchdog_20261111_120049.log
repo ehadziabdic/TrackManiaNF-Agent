@@ -1,6 +1,0 @@
-Window watchdog started, interval 2.0s
-Forced windowed mode on game window pid=4348 at x=20
-Forced windowed mode on game window pid=11748 at x=860
-Watchdog error: (5, 'SetWindowPos', 'Access is denied.')
-Watchdog error: (5, 'SetWindowPos', 'Access is denied.')
-Watchdog error: (5, 'SetWindowPos', 'Access is denied.')

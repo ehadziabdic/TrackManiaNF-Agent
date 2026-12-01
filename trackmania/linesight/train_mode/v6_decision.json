@@ -1,0 +1,15 @@
+{
+  "status": "FAILED_DEGRADED",
+  "updated_at": "2026-11-26T22:14:35.7660465Z",
+  "started_at": "2026-11-26T20:56:52.938366+00:00",
+  "best_lap_s": 42.2,
+  "beat_v2": false,
+  "beat_ghost": false,
+  "reason": [
+    "finish rates low (explo=0.251, eval=0.259)",
+    "mean action gap < 0.12 (0.110)"
+  ],
+  "snapshot": "save\\a13_iqn_v6_20261126_221435_degraded_review",
+  "elapsed_min": 75.2,
+  "note": "Reconstructed after watchdog self-termination: degraded gate fired 2026-11-26T22:12:05Z (455154 frames > 300k warm-up), stop_real_run.ps1 killed all miniconda python including the watchdog process before it wrote its terminal decision/snapshot."
+}

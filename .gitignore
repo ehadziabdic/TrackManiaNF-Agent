@@ -1,1 +1,18 @@
-.wagent/
+# Local / generated artifacts
+**/__pycache__/
+*.pyc
+*.egg-info/
+.idea/
+.vscode/
+*.log
+
+# Large training data kept inside the frozen linesight project (do not commit)
+trackmania/linesight/save/*/
+trackmania/linesight/tensorboard/*
+trackmania/linesight/logs/*
+
+# Curated model bundles: weights are intentionally kept (needed for replication)
+!trackmania/agents/v2_32_330/*.torch
+!trackmania/agents/v5_34_240/*.torch
+
+# Media placeholders are tracked as .md; binary media lives in media/ by user choice

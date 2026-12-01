@@ -1,0 +1,6 @@
+{
+  "created_utc": "2026-11-26T17:38:04Z",
+  "wall_time": 1795712470.733126,
+  "frames": 9951614,
+  "note": "only TB events with wall_time > this value count for the continuation gate"
+}

@@ -1,4 +1,0 @@
-﻿timestamp,nmg,rate_per_s,rate_per_min,games,ports,batch_ms_avg,loss_last,grad_last,save_age_min,trainer_alive
-2026-11-08 04:50:53,84769,4.15,249,2,2,588.2,1.10e+02,3.08e+02,7.2,yes
-2026-11-08 04:55:53,89464,15.62,937,2,1,584.9,1.18e+02,5.99e+02,2.7,yes
-2026-11-08 05:00:54,89602,0.46,28,1,0,596.2,1.20e+02,1.39e+02,7.7,no

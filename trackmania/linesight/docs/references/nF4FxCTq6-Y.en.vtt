@@ -1,0 +1,691 @@
+WEBVTT
+Kind: captions
+Language: en
+
+00:00:00.160 --> 00:00:02.880
+Each of these cars is controlled by an AI
+
+00:00:02.880 --> 00:00:06.240
+which is literally trying to fly.
+
+00:00:06.240 --> 00:00:10.160
+I know, that sounds like a&nbsp;
+strange idea in a racing game.
+
+00:00:10.160 --> 00:00:12.560
+But not necessarily on A12.
+
+00:00:12.560 --> 00:00:15.440
+This is one of the very first maps in Trackmania.
+
+00:00:15.440 --> 00:00:17.600
+And while it looks pretty ordinary,&nbsp;&nbsp;
+
+00:00:17.600 --> 00:00:22.720
+everything changed when players discovered&nbsp;
+a way to fly directly to the finish.
+
+00:00:22.720 --> 00:00:28.800
+This shortcut inspired thousands of players to&nbsp;
+explore just how far they could push A12's record
+
+00:00:28.800 --> 00:00:33.520
+with a level of dedication&nbsp;
+I could never match myself.
+
+00:00:33.520 --> 00:00:38.240
+However, it turns out I've spent&nbsp;
+years developing an AI for this game.
+
+00:00:38.240 --> 00:00:43.520
+So naturally, I thought, what would&nbsp;
+happen if I let it play instead of me?
+
+00:00:43.520 --> 00:00:48.320
+Could my AI actually beat the world record?
+
+00:00:48.320 --> 00:00:52.640
+To find out, my plan is to let the&nbsp;
+AI gradually improve on the track&nbsp;&nbsp;
+
+00:00:52.640 --> 00:00:56.000
+through a process called reinforcement learning.
+
+00:00:56.000 --> 00:01:00.080
+Basically, the AI uses something&nbsp;
+called a neural network,
+
+00:01:00.080 --> 00:01:04.000
+a sort of mini brain that receives&nbsp;
+observations from the game,&nbsp;&nbsp;
+
+00:01:04.000 --> 00:01:07.920
+and processes them to decide which action to take.
+
+00:01:07.920 --> 00:01:11.360
+But at first, the AI has no idea how to play.
+
+00:01:11.360 --> 00:01:14.080
+So, the plan is to have it gradually tune this&nbsp;&nbsp;
+
+00:01:14.080 --> 00:01:18.640
+network until it can complete&nbsp;
+the track as fast as possible.
+
+00:01:18.640 --> 00:01:24.800
+And to guide the AI towards that&nbsp;
+goal, I'm gonna use rewards.
+
+00:01:24.800 --> 00:01:28.640
+For each action it takes, the AI&nbsp;
+receives a reward based on how&nbsp;&nbsp;
+
+00:01:28.640 --> 00:01:31.840
+fast it progresses towards the next checkpoint.
+
+00:01:31.840 --> 00:01:35.600
+And from there, I'm gonna let it&nbsp;
+try whatever it wants to figure&nbsp;&nbsp;
+
+00:01:35.600 --> 00:01:39.200
+out how to accumulate as much rewards as possible.
+
+00:01:39.760 --> 00:01:45.840
+In fact, I've already tested this same approach&nbsp;
+on various other maps, and it worked fairly well.
+
+00:01:45.840 --> 00:01:49.920
+The AI often came up with its own&nbsp;
+driving techniques and managed to&nbsp;&nbsp;
+
+00:01:49.920 --> 00:01:53.120
+beat some of the greatest records in the game.
+
+00:01:53.120 --> 00:01:57.920
+But on A12, this trial and error&nbsp;
+approach clearly has its limits.
+
+00:01:57.920 --> 00:02:03.680
+For the simple reason that this shortcut&nbsp;
+is extremely hard to figure out.
+
+00:02:03.680 --> 00:02:06.560
+While millions of players attempted this track,&nbsp;&nbsp;
+
+00:02:06.560 --> 00:02:11.280
+it still took 5 years to find the&nbsp;
+right way to approach the shortcut.
+
+00:02:11.280 --> 00:02:14.640
+This discovery pretty much&nbsp;
+revolutionized the game.
+
+00:02:14.640 --> 00:02:20.560
+It's so absurd that it combines two different&nbsp;
+bugs to fly directly towards the finish.
+
+00:02:20.560 --> 00:02:23.760
+And therefore, I think it's a bit too ambitious to&nbsp;&nbsp;
+
+00:02:23.760 --> 00:02:28.320
+expect my AI to rediscover&nbsp;
+all of that from scratch.
+
+00:02:28.320 --> 00:02:32.800
+Anyway, I'm more curious to see how&nbsp;
+it would handle the flight itself.
+
+00:02:32.800 --> 00:02:38.240
+So to help the AI get there, I'm&nbsp;
+going to have it learn from the best.
+
+00:02:38.240 --> 00:02:44.320
+So I collected the top 100 fastest human&nbsp;
+runs on A12. And as you can see, they all&nbsp;&nbsp;
+
+00:02:44.320 --> 00:02:49.200
+follow similar trajectories to set up the flight.
+
+00:02:49.200 --> 00:02:54.320
+So to guide the AI, I'm gonna check&nbsp;
+whether it stays within that same range.
+
+00:02:54.320 --> 00:02:58.560
+And if it ever goes outside, no more rewards.
+
+00:02:58.560 --> 00:03:02.880
+Now, I'm gonna restart the training&nbsp;
+from scratch and let the AI practice&nbsp;&nbsp;
+
+00:03:02.880 --> 00:03:05.600
+from different points along this corridor.
+
+00:03:05.600 --> 00:03:08.560
+And if it manages to make it over the wall,&nbsp;&nbsp;
+
+00:03:08.560 --> 00:03:13.920
+it will be free to figure out the&nbsp;
+rest without any specific guidance.
+
+00:03:13.920 --> 00:03:19.680
+So at first, the AI clearly struggled to&nbsp;
+get more than a few rewards per attempt.
+
+00:03:19.680 --> 00:03:23.680
+But over time, it started to&nbsp;
+figure out what it had to do.
+
+00:03:23.680 --> 00:03:27.760
+It learned to aim for the tiny&nbsp;
+spot that triggers the first bug.
+
+00:03:27.760 --> 00:03:32.000
+And then to exploit it to tilt&nbsp;
+its car at the right angle.
+
+00:03:32.000 --> 00:03:35.520
+It was now becoming able to do it all in one go,&nbsp;&nbsp;
+
+00:03:35.520 --> 00:03:42.320
+and eventually, it got its&nbsp;
+first promising attempt.
+
+00:03:42.320 --> 00:03:48.080
+Okay, this is where it gets interesting.&nbsp;
+The AI is now entering a new area,&nbsp;&nbsp;
+
+00:03:48.080 --> 00:03:51.120
+closer than ever to completing the map.
+
+00:03:51.120 --> 00:03:54.320
+But actually, this isn't entirely new.
+
+00:03:54.320 --> 00:03:57.200
+Since the start of training,&nbsp;
+I've regularly launched the&nbsp;&nbsp;
+
+00:03:57.200 --> 00:04:02.160
+AI from random points in the finish&nbsp;
+area so it could practice the end.
+
+00:04:02.160 --> 00:04:06.000
+For this reason, the AI doesn't&nbsp;
+seem particularly confused and&nbsp;&nbsp;
+
+00:04:06.000 --> 00:04:12.080
+heads confidently towards the finish line,&nbsp;
+completing its very first shortcut run.
+
+00:04:12.080 --> 00:04:17.600
+The first of many to come.
+
+00:04:28.080 --> 00:04:35.440
+Okay, this is promising. The AI has become&nbsp;
+quite good at getting past the wall now.
+
+00:04:35.440 --> 00:04:43.040
+It hasn't had any truly great flights yet, but&nbsp;
+at least it keeps exploring different approaches.
+
+00:04:43.040 --> 00:04:46.320
+And eventually, this happened.
+
+00:04:53.040 --> 00:04:58.160
+The moment the AI hit the wall, its car&nbsp;
+instantly got a massive speed boost,&nbsp;&nbsp;
+
+00:04:58.160 --> 00:05:01.040
+sending it flying across the map.
+
+00:05:01.040 --> 00:05:06.400
+The AI just found the trick humans&nbsp;
+used to fly on A12. For the first time,&nbsp;&nbsp;
+
+00:05:06.400 --> 00:05:09.600
+it managed to trigger a uber bug.
+
+00:05:09.600 --> 00:05:13.360
+That particular uber was&nbsp;
+way too strong to be useful.
+
+00:05:13.360 --> 00:05:19.040
+But over the next few hours, the AI&nbsp;
+managed to trigger a few smaller ones.
+
+00:05:19.040 --> 00:05:21.440
+It was still struggling to land properly,&nbsp;&nbsp;
+
+00:05:21.440 --> 00:05:26.480
+and it took the AI some time to get better&nbsp;
+control of the car during the flight.
+
+00:05:26.480 --> 00:05:34.000
+But it was starting to get&nbsp;
+some interesting attempts.
+
+00:05:34.000 --> 00:05:39.440
+And eventually, it managed to reach the&nbsp;
+pace of the world's top 100 players.
+
+00:05:40.240 --> 00:05:45.120
+The AI now has all the pieces&nbsp;
+it needs to challenge humans.
+
+00:05:45.120 --> 00:05:50.240
+Yet, it seems to be struggling&nbsp;
+to repeat its previous success.
+
+00:05:50.240 --> 00:05:53.120
+This actually isn't a surprise. The outcome&nbsp;&nbsp;
+
+00:05:53.120 --> 00:05:57.120
+of this shortcut is known to&nbsp;
+be extremely unpredictable.
+
+00:05:57.120 --> 00:06:03.360
+And even with the right approach,&nbsp;
+uber bugs only occur very rarely.
+
+00:06:03.360 --> 00:06:08.960
+As a result, we might think the AI&nbsp;
+would be tempted to stop experimenting.
+
+00:06:08.960 --> 00:06:13.120
+After all, it could simply memorize&nbsp;
+the actions from its best attempt,&nbsp;&nbsp;
+
+00:06:13.120 --> 00:06:15.360
+and repeat them indefinitely.
+
+00:06:15.360 --> 00:06:20.160
+Since Trackmania is deterministic, it&nbsp;
+would be sure to get the exact same run&nbsp;&nbsp;
+
+00:06:20.160 --> 00:06:23.600
+every time and the good rewards that come with it.
+
+00:06:23.600 --> 00:06:27.120
+But that's not what I want&nbsp;
+here. So to prevent that,&nbsp;&nbsp;
+
+00:06:27.120 --> 00:06:32.800
+I'm adding a random pertubation to the&nbsp;
+AI's first action on every attempt.
+
+00:06:32.800 --> 00:06:38.240
+This then forces it to adapt&nbsp;
+its driving on every run.
+
+00:06:38.240 --> 00:06:43.200
+Because of that, the AI keeps&nbsp;
+failing most of its attempts.
+
+00:06:43.200 --> 00:06:55.520
+But as the hours went by and its training&nbsp;
+progressed, it also had quite a few successes.
+
+00:07:01.040 --> 00:07:07.520
+This is so cool! I've wanted to&nbsp;
+get this thing working for so long!
+
+00:07:07.520 --> 00:07:13.040
+Now as you might have noticed, the&nbsp;
+AI's behavior looks a bit messy here.
+
+00:07:13.040 --> 00:07:16.960
+But that's exactly what makes&nbsp;
+this track so interesting to me.
+
+00:07:16.960 --> 00:07:20.320
+Since the AI leaves the road&nbsp;
+in a different way every time,&nbsp;&nbsp;
+
+00:07:20.320 --> 00:07:23.440
+it constantly adapts to new situations.
+
+00:07:23.440 --> 00:07:28.320
+And as a result, it has developed a whole&nbsp;
+range of skills for reaching the finish:
+
+00:07:28.320 --> 00:07:29.840
+driving backwards,
+
+00:07:29.840 --> 00:07:31.040
+upside down,
+
+00:07:31.040 --> 00:07:33.920
+and even on its nose..?
+
+00:07:33.920 --> 00:07:36.240
+It also rediscovered the bug slide,&nbsp;&nbsp;
+
+00:07:36.240 --> 00:07:43.040
+a technique that exploits yet another bug in&nbsp;
+the game to make fast, sharp turns on grass.
+
+00:07:43.040 --> 00:07:47.120
+But my favorite discovery&nbsp;
+of all comes from this run.
+
+00:07:47.120 --> 00:07:54.000
+Here, following a uber bug, the AI gains way too&nbsp;
+much speed and is guaranteed to fly out of bounds.
+
+00:07:54.000 --> 00:07:57.200
+Unless it manages to bounce off the roof.
+
+00:07:57.200 --> 00:08:02.000
+And well, it turns out the AI managed&nbsp;
+to control its acceleration mid-flight&nbsp;&nbsp;
+
+00:08:02.000 --> 00:08:08.560
+just enough to hit the roof,&nbsp;
+saving the attempt from failure.
+
+00:08:08.560 --> 00:08:13.520
+With all these new skills, the AI&nbsp;
+is getting dangerously fast on A12.
+
+00:08:13.520 --> 00:08:19.120
+It's able to land closer to the finish,&nbsp;
+gradually approaching the limits of the map.
+
+00:08:19.120 --> 00:08:24.560
+And after 200 hours of training, its&nbsp;
+grind is about to take a whole new turn,&nbsp;&nbsp;
+
+00:08:24.560 --> 00:08:31.600
+as it finally manages to get its&nbsp;
+very first sub 12 second run.
+
+00:08:31.600 --> 00:08:36.880
+For the players who actively compete on&nbsp;
+A12, this is where things get serious.
+
+00:08:36.880 --> 00:08:41.760
+And honestly, I'm not sure the&nbsp;
+AI can keep up beyond this point.
+
+00:08:41.760 --> 00:08:43.840
+Because to push that limit further,&nbsp;&nbsp;
+
+00:08:43.840 --> 00:08:49.120
+Trackmania players have probably put in&nbsp;
+more effort here than on any other track.
+
+00:08:49.120 --> 00:08:52.880
+The unlimited potential of this&nbsp;
+shortcut attracted hundreds of&nbsp;&nbsp;
+
+00:08:52.880 --> 00:08:56.160
+players to test just how far it could be pushed.
+
+00:08:56.160 --> 00:09:02.160
+And as the record grew more prestigious,&nbsp;
+the obsession with A12 only deepened.
+
+00:09:02.160 --> 00:09:08.000
+Some players began playing this map&nbsp;
+almost exclusively, for hours every day.
+
+00:09:08.000 --> 00:09:11.840
+They even started forming their&nbsp;
+own community within the game,&nbsp;&nbsp;
+
+00:09:11.840 --> 00:09:15.440
+constantly sharing ideas and progress on the map.
+
+00:09:15.440 --> 00:09:19.040
+And this insane dedication culminated a year ago&nbsp;&nbsp;
+
+00:09:19.040 --> 00:09:24.080
+when after apparently spending&nbsp;
+more than 2,500 hours on A12,
+
+00:09:24.080 --> 00:09:29.200
+Logica set this legendary world record.
+
+00:09:35.840 --> 00:09:44.880
+So yeah, seeing all this, I had some serious&nbsp;
+doubts. Does my AI really stand a chance?
+
+00:09:44.880 --> 00:09:48.480
+At this point, it was still making some progress.
+
+00:09:48.480 --> 00:09:53.120
+And it got a few more runs&nbsp;
+under the 12 second mark.
+
+00:09:53.120 --> 00:09:58.240
+But just as I had feared, its improvements&nbsp;
+were becoming much less frequent.
+
+00:09:59.440 --> 00:10:05.040
+The only way to get a faster run now was&nbsp;
+pretty much to wait for the perfect flight.
+
+00:10:05.040 --> 00:10:08.000
+One lucky uber bug in the right direction,&nbsp;&nbsp;
+
+00:10:08.000 --> 00:10:12.640
+followed by a good enough reaction&nbsp;
+to land directly in the finish.
+
+00:10:12.640 --> 00:10:15.920
+But after watching the AI&nbsp;
+make thousands of attempts,&nbsp;&nbsp;
+
+00:10:15.920 --> 00:10:19.920
+it's becoming pretty clear&nbsp;
+how rare such ubers are.
+
+00:10:19.920 --> 00:10:26.400
+Only a fraction have the right angle. And&nbsp;
+of those, even fewer have the right speed.
+
+00:10:26.400 --> 00:10:35.200
+And then, the AI had this one attempt where&nbsp;
+the conditions finally aligned perfectly.
+
+00:10:35.200 --> 00:10:39.600
+But sadly, this one was a bit hard to land.
+
+00:10:39.600 --> 00:10:46.720
+Still, maybe the AI will get more good&nbsp;
+jumps like this as it continues to learn?
+
+00:10:46.720 --> 00:10:53.760
+The problem is, at this point in the training,&nbsp;
+the AI doesn't seem to be learning anything new.
+
+00:10:53.760 --> 00:10:57.920
+In fact, I think its current&nbsp;
+technique already looks pretty good.
+
+00:10:57.920 --> 00:11:00.640
+And given how much the jump relies on luck,&nbsp;&nbsp;
+
+00:11:00.640 --> 00:11:05.840
+it might be a waste of time to&nbsp;
+keep trying to change its strategy.
+
+00:11:05.840 --> 00:11:10.400
+Instead, I think it just needs way more attempts.
+
+00:11:10.400 --> 00:11:15.120
+So to help it with that, I'm gonna&nbsp;
+stop updating its network here.
+
+00:11:15.120 --> 00:11:20.480
+That way, it can focus all its compute&nbsp;
+on making more attempts per hour.
+
+00:11:20.480 --> 00:11:26.720
+And now, I guess we just&nbsp;
+have to wait for a lucky one.
+
+00:11:26.720 --> 00:11:33.520
+So from there, I spent a bit of time&nbsp;
+just watching some of the AI's runs.
+
+00:11:33.520 --> 00:11:36.960
+Actually, I spent way too much time watching.
+
+00:11:36.960 --> 00:11:40.800
+But it was fun trying to spot its weird attempts.
+
+00:11:40.800 --> 00:11:43.200
+I mean, look at this one.
+
+00:11:43.200 --> 00:11:45.680
+And this one, What a slide!
+
+00:11:45.680 --> 00:11:49.920
+And this one. This one! Wow. And&nbsp;
+you're not gonna believe this one...
+
+00:11:49.920 --> 00:11:55.440
+Strangely, there was something almost&nbsp;
+addictive about waiting for that decisive run.
+
+00:11:55.440 --> 00:11:59.760
+It always felt like we were one&nbsp;
+run away from hitting the jackpot,&nbsp;&nbsp;
+
+00:11:59.760 --> 00:12:03.120
+from finally getting that one miracle jump.
+
+00:12:03.120 --> 00:12:08.000
+Looking back, I imagine I wasn't the&nbsp;
+only one who felt that pull on A12.
+
+00:12:08.000 --> 00:12:12.240
+That never ending hope that&nbsp;
+whenever the race starts again,&nbsp;&nbsp;
+
+00:12:12.240 --> 00:12:16.800
+you're only one lucky jump away from the record.
+
+00:12:16.800 --> 00:12:22.800
+I had good reasons to hope, though. During&nbsp;
+that time, the AI got very close a few times.
+
+00:12:22.800 --> 00:12:28.400
+And most importantly, it finally&nbsp;
+managed to get a few direct finishes.
+
+00:12:28.400 --> 00:12:30.880
+It had now passed a million attempts,&nbsp;&nbsp;
+
+00:12:30.880 --> 00:12:35.520
+and accumulated a staggering number&nbsp;
+of serious shots at the record.
+
+00:12:35.520 --> 00:12:41.120
+It had explored the limits of that shortcut&nbsp;
+in pretty much every conceivable way.
+
+00:12:41.120 --> 00:12:46.080
+Yet, as crazy as it may seem, none&nbsp;
+of it was enough to beat Logica.
+
+00:12:46.080 --> 00:12:52.080
+And I was gradually realizing just how&nbsp;
+extraordinary his record really was.
+
+00:12:52.080 --> 00:12:54.960
+I still couldn't help but have doubts.
+
+00:12:54.960 --> 00:13:14.880
+But his record couldn't stay out of reach forever,&nbsp;
+right? The AI was getting closer and closer.
+
+00:13:16.320 --> 00:13:33.280
+And then, this happened.
+
+00:13:33.280 --> 00:13:38.640
+10.36. I thought it would&nbsp;
+never happen, but that's it!
+
+00:13:38.640 --> 00:13:44.160
+After more than 2 million attempts,&nbsp;
+the AI finally beat Logica's record.
+
+00:13:45.520 --> 00:13:50.560
+So, I guess that's the new limit on A12, right?
+
+00:13:50.560 --> 00:13:54.400
+Well...
+
+00:13:54.400 --> 00:13:56.080
+Not exactly.
+
+00:13:56.080 --> 00:14:00.000
+In recent years, tool assisted&nbsp;
+speedrunning has shown that in&nbsp;&nbsp;
+
+00:14:00.000 --> 00:14:03.360
+theory, the track can be pushed much further.
+
+00:14:03.360 --> 00:14:07.600
+Basically, this method consists&nbsp;
+of iteratively improving the same&nbsp;&nbsp;
+
+00:14:07.600 --> 00:14:12.560
+sequence of actions, exploiting the&nbsp;
+fact that Trackmania is deterministic.
+
+00:14:12.560 --> 00:14:18.240
+But in this video, I wasn't really interested&nbsp;
+in simply crafting a single fixed run.
+
+00:14:18.240 --> 00:14:22.640
+Instead, I was more curious to see&nbsp;
+how my AI could adapt to a range&nbsp;&nbsp;
+
+00:14:22.640 --> 00:14:27.040
+of different situations, much like a human player.
+
+00:14:27.040 --> 00:14:31.280
+And I have to say, it was&nbsp;
+quite a challenge to get there.
+
+00:14:31.280 --> 00:14:36.080
+During the research on this map, I&nbsp;
+ran into a lot of unexpected problems.
+
+00:14:36.080 --> 00:14:41.920
+And for much of this project, I wasn't even&nbsp;
+sure I could turn it into an interesting video.
+
+00:14:41.920 --> 00:14:46.880
+This is part of the reason I upload&nbsp;
+so rarely, and it comes at a cost,
+
+00:14:46.880 --> 00:14:51.360
+it's not always easy to sustain a&nbsp;
+YouTube channel working this way.
+
+00:14:51.360 --> 00:14:57.040
+That's why I want to give a big thank you&nbsp;
+to everyone supporting my work on Patreon.
+
+00:14:57.040 --> 00:14:59.760
+I have a lot of ideas for what comes next,&nbsp;&nbsp;
+
+00:14:59.760 --> 00:15:05.360
+and having that steady source of income gives&nbsp;
+me the confidence to spend time exploring them.
+
+00:15:05.360 --> 00:15:11.040
+So, if you'd like to see more videos like&nbsp;
+this, please consider supporting on Patreon.
+
+00:15:11.040 --> 00:15:17.440
+In return, you'll get regular updates on ongoing&nbsp;
+projects and extra content along the way.
+
+00:15:17.440 --> 00:15:24.160
+In any case, thank you for watching to&nbsp;
+the end and see you for the next step.
+

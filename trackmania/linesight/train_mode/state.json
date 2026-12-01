@@ -1,0 +1,15 @@
+{
+  "started_at": "2026-11-27T21:36:28.794118+00:00",
+  "enabled": false,
+  "reference_best_lap_ms": 32330,
+  "mode": "TRAINING",
+  "last_degraded": "2026-11-27T23:02:18.941015+00:00",
+  "consecutive_degraded": 1,
+  "last_check": "2026-11-27T23:02:18.941015+00:00",
+  "last_reason": [
+    "finish rates low (explo=0.329, eval=0.336)",
+    "mean action gap < 0.12"
+  ],
+  "review_since": null,
+  "last_alert": []
+}

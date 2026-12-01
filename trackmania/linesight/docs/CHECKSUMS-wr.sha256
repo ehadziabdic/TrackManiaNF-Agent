@@ -1,0 +1,12 @@
+# World record line subproject: immutable inputs and the built line.
+# Verify from the linesight root with:
+#   Get-Content docs\CHECKSUMS-wr.sha256 | ForEach-Object {
+#     if ($_ -match '^([0-9a-f]{64})\s+(.+)$') {
+#       $expected = $Matches[1]; $path = $Matches[2]
+#       $actual = (Get-FileHash $path -Algorithm SHA256).Hash.ToLower()
+#       if ($actual -ne $expected) { Write-Output "MISMATCH $path" }
+#     }
+#   }
+eeba06e87553765fb67802b38dd4191afd98f7c2a997fb9498f7fd28af4d77f8  ghosts/A13-Race_WR_Axell_26.400.Replay.Gbx
+cc4c00d3f5e2a3746e16637567497dcdfca90ae661690035bc767adbc764efc0  ghosts/A13-Race_ALT_Wirtual_28.080.Replay.Gbx
+8da32a60b286c5d822301810972d698b35f94ec2c241560c51a69dd430934fef  maps/A13-Race_0.5m_cl_wr.npy
