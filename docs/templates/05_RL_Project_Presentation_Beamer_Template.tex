@@ -1,0 +1,244 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+
+% -------------------------------------------------
+% Basic packages
+% -------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{xcolor}
+
+% -------------------------------------------------
+% Theme
+% -------------------------------------------------
+\usetheme{Madrid}
+\usecolortheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+
+% Optional: slightly cleaner blocks
+\setbeamertemplate{blocks}[rounded][shadow=false]
+
+% -------------------------------------------------
+% Course / presentation metadata
+% Edit only these lines first
+% -------------------------------------------------
+\newcommand{\studentname}{Student Name}
+\newcommand{\professorname}{Professor Name}
+\newcommand{\projecttitle}{Project Title}
+\newcommand{\coursename}{Reinforcement Learning}
+\newcommand{\institutionname}{University of Sarajevo -- Faculty of Electrical Engineering}
+
+\title{\projecttitle}
+\subtitle{\coursename\ Course Project}
+\author{\studentname}
+\institute{\institutionname}
+\date{\today}
+
+% -------------------------------------------------
+% Custom title page with student + professor
+% -------------------------------------------------
+\setbeamertemplate{title page}{
+    \vbox{}
+    \vfill
+    \begin{centering}
+        {\usebeamerfont{title}\usebeamercolor[fg]{title}\inserttitle\par}
+        \vskip0.5em
+        {\usebeamerfont{subtitle}\usebeamercolor[fg]{subtitle}\insertsubtitle\par}
+        \vskip1.5em
+
+        \begin{tabular}{rl}
+            \textbf{Student:} & \studentname \\
+            \textbf{Professor:} & \professorname \\
+        \end{tabular}
+
+        \vskip1.2em
+        {\small \institutionname\par}
+        \vskip0.5em
+        {\small \insertdate\par}
+    \end{centering}
+    \vfill
+}
+
+\begin{document}
+
+% =================================================
+% Slide 1
+% =================================================
+\begin{frame}[plain]
+    \titlepage
+\end{frame}
+
+% =================================================
+% Slide 2
+% =================================================
+\begin{frame}{1. Problem and Research Question}
+\begin{itemize}
+    \item What problem are you trying to solve?
+    \item Why is the problem relevant or interesting?
+    \item What is the precise research question?
+\end{itemize}
+
+\vspace{0.5em}
+\begin{block}{Research Question}
+Write one clear sentence that your experiments will answer.
+\end{block}
+\end{frame}
+
+% =================================================
+% Slide 3
+% =================================================
+\begin{frame}{2. Why Reinforcement Learning?}
+\begin{itemize}
+    \item Why is this a sequential decision-making problem?
+    \item What decisions affect future outcomes?
+    \item Why is RL appropriate compared with a simpler alternative?
+    \item What is the key challenge: exploration, delayed reward, control, uncertainty, etc.?
+\end{itemize}
+\end{frame}
+
+% =================================================
+% Slide 4
+% =================================================
+\begin{frame}{3. RL Project Card / Problem Formulation}
+\small
+\begin{tabular}{p{0.29\textwidth} p{0.64\textwidth}}
+\toprule
+\textbf{Element} & \textbf{Your project} \\
+\midrule
+State / Observation & Define what the agent observes. \\
+Action & Define the available actions. \\
+Reward & Define the reward signal. \\
+Environment & Simulator / dataset / physical system. \\
+Algorithm & Main RL method. \\
+Baseline & Method used for comparison. \\
+Metrics & Performance and diagnostic metrics. \\
+\bottomrule
+\end{tabular}
+\end{frame}
+
+% =================================================
+% Slide 5
+% =================================================
+\begin{frame}{4. Method}
+\begin{itemize}
+    \item Main algorithm and important implementation choices
+    \item Network architecture or function approximation, if applicable
+    \item Important hyperparameters
+    \item Reward shaping / normalisation / termination logic
+    \item External libraries or code used
+\end{itemize}
+
+\vspace{0.5em}
+\begin{block}{Keep this slide focused}
+Explain only the methodological choices needed to understand the experiments.
+\end{block}
+\end{frame}
+
+% =================================================
+% Slide 6
+% =================================================
+\begin{frame}{5. Experimental Setup}
+\begin{itemize}
+    \item Training / evaluation protocol
+    \item Number of random seeds
+    \item Baseline(s)
+    \item Training budget / number of episodes / environment steps
+    \item Hardware and approximate training time
+    \item Evaluation metrics
+\end{itemize}
+
+\vspace{0.5em}
+\begin{exampleblock}{Example}
+5 seeds, 1M environment steps per run, evaluation every 20k steps, mean $\pm$ variability reported.
+\end{exampleblock}
+\end{frame}
+
+% =================================================
+% Slide 7
+% =================================================
+\begin{frame}{6. Results I}
+\begin{columns}[T]
+\column{0.62\textwidth}
+\centering
+\fbox{\parbox[c][0.52\textheight][c]{0.92\linewidth}{\centering Insert your main learning curve / plot here}}
+
+\column{0.35\textwidth}
+\begin{itemize}
+    \item Main quantitative result
+    \item Comparison with baseline
+    \item Variability across seeds
+    \item One important observation
+\end{itemize}
+\end{columns}
+\end{frame}
+
+% =================================================
+% Slide 8
+% =================================================
+\begin{frame}{7. Results II / Comparison}
+\begin{columns}[T]
+\column{0.55\textwidth}
+\centering
+\fbox{\parbox[c][0.50\textheight][c]{0.90\linewidth}{\centering Insert second plot / trajectory / image / table here}}
+
+\column{0.42\textwidth}
+\begin{itemize}
+    \item Robustness or sensitivity result
+    \item Failure case
+    \item Computational cost
+    \item Physical or task-specific metric
+\end{itemize}
+\end{columns}
+\end{frame}
+
+% =================================================
+% Slide 9
+% =================================================
+\begin{frame}{8. Main Findings and Limitations}
+\begin{block}{What did we learn?}
+State the main answer to the research question in 1--3 sentences.
+\end{block}
+
+\vspace{0.5em}
+\begin{alertblock}{Limitations / Failure Cases}
+\begin{itemize}
+    \item Where does the method fail?
+    \item Which assumptions are important?
+    \item What would you change with more time or compute?
+\end{itemize}
+\end{alertblock}
+\end{frame}
+
+% =================================================
+% Slide 10
+% =================================================
+\begin{frame}{9. Conclusion}
+\begin{enumerate}
+    \item \textbf{Question:} What did you investigate?
+    \item \textbf{Answer:} What did the evidence show?
+    \item \textbf{Next step:} What is the most meaningful extension?
+\end{enumerate}
+
+\vfill
+\centering
+\Large Thank you.
+\end{frame}
+
+% =================================================
+% Optional backup slide
+% =================================================
+\appendix
+\begin{frame}{Backup / References}
+\small
+\begin{itemize}
+    \item Add references, additional plots, hyperparameters, ablations, videos, or implementation details here.
+    \item Backup slides are not part of the main 8--10 minute presentation unless needed during questions.
+\end{itemize}
+\end{frame}
+
+\end{document}

@@ -5,6 +5,7 @@
 .idea/
 .vscode/
 *.log
+docs/raw/
 
 # Large training data kept inside the frozen linesight project (do not commit)
 trackmania/linesight/save/*/
