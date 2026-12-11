@@ -5,15 +5,7 @@
 .idea/
 .vscode/
 *.log
+.wagents/
+
+# RL root docs: proposals/templates are tracked; raw working notes are not
 docs/raw/
-
-# Large training data kept inside the frozen linesight project (do not commit)
-trackmania/linesight/save/*/
-trackmania/linesight/tensorboard/*
-trackmania/linesight/logs/*
-
-# Curated model bundles: weights are intentionally kept (needed for replication)
-!trackmania/agents/v2_32_330/*.torch
-!trackmania/agents/v5_34_240/*.torch
-
-# Media placeholders are tracked as .md; binary media lives in media/ by user choice

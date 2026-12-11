@@ -1,0 +1,18 @@
+# OfflineMania server training dependencies (JupyterLab, headless).
+# Training needs only torch + numpy + h5py + matplotlib. No Unity, no mlagents.
+# On the ETF L40S server these are already installed (torch 2.7.1+cu128,
+# numpy 2.2.6, h5py 3.14, matplotlib 3.10); install only if missing, and
+# install torch from the CUDA wheel index matching the server, never plain PyPI torch on Windows.
+numpy>=1.26
+h5py>=3.10
+matplotlib>=3.8
+# torch>=2.2  # install separately: pip install torch --index-url https://download.pytorch.org/whl/cu124 (adjust cuXXX to server)
+
+# --- PC-only Unity evaluation (not needed on the training server) ---
+# gymnasium==0.29.1
+# mlagents==0.28.0
+# protobuf<3.21
+# numpy<1.24  # conflicts with server numpy>=1.26; PC eval uses its own env (see docs/rl_env.md)
+
+# --- Optional cross-check backend (not installed by default) ---
+# d3rlpy==2.8.1

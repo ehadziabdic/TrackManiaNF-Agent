@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+.ipynb_checkpoints/
+.idea/
+.vscode/
+
+# All run outputs, logs and figures (singular output/ is the single output root)
+output/runs/
+output/logs/
+output/eval/
+output/timing/
+output/*.log
+output/*.json
+
+# Large data: shipped datasets stay local / on server, custom data is not committed by default
+Game/OfflineMania/Datasets/*.h5
+custom_datasets/*
+
+# Trained checkpoints
+models/*
+!models/*.txt
+
+# Local env / scratch
+.env
+.venv/
+venv/
+scripts/*.log

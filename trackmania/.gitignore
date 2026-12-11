@@ -1,1 +1,21 @@
-.wagent/
+# TrackMania wrapper ignores. The frozen linesight project keeps its own
+# detailed .gitignore; this file only covers wrapper-level generated data.
+
+# Python / editor noise
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.idea/
+.vscode/
+
+# Frozen training data (kept local, never commit bulk runs)
+linesight/save/*/
+linesight/tensorboard/*
+linesight/logs/*
+linesight/train_mode/checks.jsonl
+
+# Curated replication bundles in models/ are intentionally tracked,
+# including .torch weights. Do not add broad *.torch ignores here.
+
+models/*
+!models/*.txt
